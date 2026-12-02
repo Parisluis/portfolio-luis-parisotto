@@ -19,3 +19,8 @@
 - Archivo de 17 proyectos visual, con navegación interna por proyecto, ampliación de imágenes y videos con controles. 112 recursos multimedia referenciados, rutas comprobadas en el árbol Git. Las fichas previas se conservan.
 - Material insuficiente: Artist Medrano, Terzo, TGT, Concilio & Sarralde, Adán Reymundo, Cocineros Tucumanos, CPA. No inventar piezas ni inflar galerías; solicitar originales.
 - Prototipo independiente: visual-first.html y preview-visual-first.html. No se ha comprobado visualmente ni medido rendimiento en navegador. No se modificó la publicación.
+
+## V4 — Cinema / referencia Arqui9
+- Nueva entrada de marca LGP con máscaras y cortinas, video fullscreen, sistema monocromático Manrope con fallback local, cinco proyectos destacados en secuencias editoriales, archivo de 17 casos y galerías V3 conservadas.
+- Código propio; no se importan imágenes ni código de Arqui9. Aún no se incorporó material IA/stock. Pendiente validar calidad visual, interacciones, carga de fuente y video en navegador.
+- Nuevos archivos independientes cinema-v4.html y preview-cinema-v4.html. V1–V3, otras ramas y publicación intactas.
