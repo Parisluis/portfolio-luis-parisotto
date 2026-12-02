@@ -8,3 +8,8 @@
 - Animaciones CSS e IntersectionObserver sin dependencias externas. GSAP, WebGL y reel compuesto pendientes de experimentación. No se ha renderizado ni medido Lighthouse.
 - El CV definitivo aún no existe en la rama; perfil textual en su lugar. Crazy Park conserva la denominación y materiales existentes; Crazy Jump requiere material confirmado.
 - Configuración Pages no consultable por el conector. No alterada.
+
+## A.2 — vista de revisión
+- Portada nueva con selección de cuatro escenas, entrada tipográfica, transición por máscara, profundidad de scroll ligera y controles de teclado.
+- Se agregó preview-chatgpt.html autocontenido en CSS/JS, con recursos públicos originales fijados al commit base. Los casos enlazan al sitio vigente; no se rediseñaron sus páginas aún.
+- No se cambió index.html, Pages ni ramas ajenas. Visualización externa y métricas de rendimiento pendientes de prueba real.
