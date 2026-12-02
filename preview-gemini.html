@@ -1,0 +1,2472 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luis Germán Parisotto — Dirección de Marketing, Estrategia Comercial e IA (Portfolio V2 · Gemini)</title>
+<link rel="icon" type="image/svg+xml" href="https://raw.githubusercontent.com/Parisluis/portfolio-luis-parisotto/portfolio-v2-gemini/assets/seo/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+  :root {
+    --bg-dark: #0D0F12;
+    --bg-dark-elev: #15181E;
+    --ink-light: #F3F2EE;
+    --ink-light-muted: #9BA0AA;
+    --hair-dark: rgba(243, 242, 238, 0.14);
+
+    --bg-paper: #F4F2EC;
+    --ink-dark: #121316;
+    --ink-dark-muted: #4C5059;
+    --hair-light: rgba(18, 19, 22, 0.16);
+
+    --accent: #C89B3C;
+    --accent-project: #C89B3C;
+    --accent-project-soft: rgba(200, 155, 60, 0.14);
+
+    --font-display: 'Instrument Serif', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+    --gutter: clamp(20px, 6vw, 88px);
+    --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    background: var(--bg-dark);
+    color: var(--ink-light);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background: var(--bg-dark);
+    color: var(--ink-light);
+    overflow-x: hidden;
+  }
+
+  body.reduced-motion * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font-family: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  img, video {
+    display: block;
+    max-width: 100%;
+  }
+
+  /* =========================================================
+     EXECUTIVE NAVIGATION
+  ========================================================= */
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px var(--gutter);
+    background: rgba(13, 15, 18, 0.86);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--hair-dark);
+  }
+
+  .brand-mark {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .brand-name {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .brand-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-light-muted);
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-light-muted);
+    transition: color 0.2s ease;
+  }
+
+  .nav-links a:hover,
+  .nav-links a:focus-visible {
+    color: var(--ink-light);
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ctrl-pill {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 6px 10px;
+    border: 1px solid var(--hair-dark);
+    color: var(--ink-light-muted);
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .ctrl-pill:hover {
+    border-color: var(--ink-light);
+    color: var(--ink-light);
+  }
+
+  .ctrl-pill[aria-pressed="true"] {
+    border-color: var(--accent);
+    color: var(--ink-light);
+  }
+
+  .btn-cv {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 16px;
+    background: var(--ink-light);
+    color: var(--bg-dark);
+    transition: background 0.25s var(--ease-editorial), color 0.25s var(--ease-editorial);
+  }
+
+  .btn-cv:hover {
+    background: var(--accent);
+    color: #0D0F12;
+  }
+
+  .menu-toggle {
+    display: none;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 7px 12px;
+    border: 1px solid var(--hair-dark);
+  }
+
+  .mobile-drawer {
+    display: none;
+    position: fixed;
+    inset: 62px 0 0 0;
+    z-index: 55;
+    background: var(--bg-dark);
+    padding: 36px var(--gutter);
+    flex-direction: column;
+    gap: 20px;
+    border-top: 1px solid var(--hair-dark);
+  }
+
+  .mobile-drawer.open {
+    display: flex;
+  }
+
+  .mobile-drawer a {
+    font-family: var(--font-display);
+    font-size: 36px;
+    border-bottom: 1px solid var(--hair-dark);
+    padding-bottom: 12px;
+  }
+
+  /* =========================================================
+     HERO — 55% EDITORIAL CINEMATOGRÁFICO + 20% WEBGL SUTIL
+  ========================================================= */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    padding: 104px var(--gutter) 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    border-bottom: 1px solid var(--hair-dark);
+  }
+
+  #webgl-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.55;
+    transition: opacity 0.4s ease;
+  }
+
+  .hero-fallback-grid {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba(243, 242, 238, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(243, 242, 238, 0.04) 1px, transparent 1px);
+    background-size: 96px 96px;
+    opacity: 0.7;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 1360px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .hero-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-light-muted);
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--hair-dark);
+    margin-bottom: 28px;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(42px, 5.6vw, 86px);
+    line-height: 1.0;
+    letter-spacing: -0.025em;
+    max-width: 20ch;
+    color: var(--ink-light);
+    margin-bottom: 28px;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 32px;
+    align-items: end;
+  }
+
+  .hero-copy-col {
+    grid-column: 1 / span 5;
+  }
+
+  .hero-lead {
+    font-size: clamp(16px, 1.3vw, 18px);
+    color: #D7D9DF;
+    line-height: 1.58;
+    margin-bottom: 24px;
+  }
+
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .btn-primary {
+    font-size: 14px;
+    font-weight: 600;
+    padding: 13px 22px;
+    background: var(--ink-light);
+    color: var(--bg-dark);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.25s var(--ease-editorial);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent);
+  }
+
+  .btn-outline {
+    font-size: 14px;
+    font-weight: 500;
+    padding: 13px 22px;
+    border: 1px solid var(--hair-dark);
+    color: var(--ink-light);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: border-color 0.25s ease, color 0.25s ease;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--ink-light);
+  }
+
+  .hero-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding-top: 18px;
+    border-top: 1px solid var(--hair-dark);
+  }
+
+  .hero-fact-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-light-muted);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .hero-fact-val {
+    font-size: 13px;
+    color: var(--ink-light);
+    font-weight: 500;
+  }
+
+  /* Cinematic Reel Stage with Real MP4 Assets */
+  .hero-reel-col {
+    grid-column: 6 / -1;
+  }
+
+  .reel-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #0F1218;
+    border: 1px solid var(--hair-dark);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 18px 22px;
+  }
+
+  .reel-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    opacity: 0.72;
+    transition: opacity 0.35s ease;
+  }
+
+  .reel-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(13, 15, 18, 0.72) 0%, rgba(13, 15, 18, 0.22) 45%, rgba(13, 15, 18, 0.88) 100%);
+    pointer-events: none;
+  }
+
+  .reel-top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #D7D9DF;
+  }
+
+  .asset-badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 4px 8px;
+    border: 1px solid rgba(200, 155, 60, 0.65);
+    color: var(--accent);
+    background: rgba(13, 15, 18, 0.82);
+  }
+
+  .reel-center {
+    position: relative;
+    z-index: 2;
+    max-width: 48ch;
+  }
+
+  .reel-scene-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .reel-scene-title {
+    font-family: var(--font-display);
+    font-size: clamp(22px, 2.3vw, 32px);
+    line-height: 1.1;
+    color: var(--ink-light);
+    margin-bottom: 6px;
+  }
+
+  .reel-scene-desc {
+    font-size: 13px;
+    color: #D7D9DF;
+  }
+
+  .reel-controls {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(243, 242, 238, 0.2);
+  }
+
+  .reel-chapters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .reel-ch-btn {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 5px 9px;
+    border: 1px solid rgba(243, 242, 238, 0.28);
+    background: rgba(13, 15, 18, 0.65);
+    color: #D7D9DF;
+    transition: all 0.2s ease;
+  }
+
+  .reel-ch-btn.active {
+    border-color: var(--ink-light);
+    color: var(--bg-dark);
+    background: var(--ink-light);
+  }
+
+  /* =========================================================
+     SECTION 2: PERFIL GERENCIAL (25% MONOGRAFÍA EJECUTIVA — CLARA)
+  ========================================================= */
+  .section-monograph {
+    background: var(--bg-paper);
+    color: var(--ink-dark);
+    padding: 112px var(--gutter);
+    border-bottom: 1px solid var(--hair-light);
+  }
+
+  .container {
+    max-width: 1360px;
+    margin: 0 auto;
+  }
+
+  .sec-header {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--hair-light);
+    margin-bottom: 56px;
+  }
+
+  .sec-index {
+    grid-column: 1 / span 3;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-dark-muted);
+    padding-top: 8px;
+  }
+
+  .sec-title-wrap {
+    grid-column: 4 / -1;
+  }
+
+  .sec-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(38px, 4.8vw, 64px);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    margin-bottom: 18px;
+  }
+
+  .sec-subtitle {
+    font-size: 17px;
+    color: var(--ink-dark-muted);
+    max-width: 62ch;
+  }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 32px;
+  }
+
+  .pillars-left {
+    grid-column: 1 / span 5;
+  }
+
+  .exec-quote {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 1.18;
+    color: var(--ink-dark);
+    padding-left: 24px;
+    border-left: 2px solid var(--ink-dark);
+    margin-bottom: 32px;
+  }
+
+  .edu-box {
+    padding-top: 24px;
+    border-top: 1px solid var(--hair-light);
+  }
+
+  .edu-box h3 {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-dark-muted);
+    margin-bottom: 14px;
+  }
+
+  .edu-item {
+    margin-bottom: 14px;
+    font-size: 14px;
+    color: var(--ink-dark-muted);
+  }
+
+  .edu-item strong {
+    color: var(--ink-dark);
+    display: block;
+    font-size: 15px;
+  }
+
+  .pillars-right {
+    grid-column: 6 / -1;
+  }
+
+  .pillar-row {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 16px;
+    padding: 20px 0;
+    border-top: 1px solid var(--hair-light);
+  }
+
+  .pillar-row:last-child {
+    border-bottom: 1px solid var(--hair-light);
+  }
+
+  .pillar-num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-dark-muted);
+    padding-top: 4px;
+  }
+
+  .pillar-row h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink-dark);
+    margin-bottom: 6px;
+  }
+
+  .pillar-row p {
+    font-size: 15px;
+    color: var(--ink-dark-muted);
+    line-height: 1.56;
+  }
+
+  /* =========================================================
+     SECTION 3: PROYECTOS DESTACADOS (RECURSOS REALES DE ASSETS/)
+  ========================================================= */
+  .section-projects {
+    background: var(--bg-dark);
+    color: var(--ink-light);
+    padding: 112px var(--gutter);
+    border-bottom: 1px solid var(--hair-dark);
+  }
+
+  .sec-header-dark {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--hair-dark);
+    margin-bottom: 52px;
+  }
+
+  .sec-header-dark .sec-index {
+    color: var(--ink-light-muted);
+  }
+
+  .sec-header-dark .sec-subtitle {
+    color: var(--ink-light-muted);
+  }
+
+  .projects-stage {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 40px;
+    align-items: start;
+  }
+
+  .project-list {
+    grid-column: 1 / span 5;
+  }
+
+  .project-item {
+    width: 100%;
+    text-align: left;
+    padding: 22px 0;
+    border-top: 1px solid var(--hair-dark);
+    display: grid;
+    grid-template-columns: 42px 1fr auto;
+    gap: 14px;
+    align-items: baseline;
+    transition: padding-left 0.25s var(--ease-editorial);
+  }
+
+  .project-item:last-child {
+    border-bottom: 1px solid var(--hair-dark);
+  }
+
+  .project-item:hover {
+    padding-left: 8px;
+  }
+
+  .project-item.active {
+    padding-left: 12px;
+    border-top-color: var(--accent-project);
+  }
+
+  .project-item-num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-light-muted);
+  }
+
+  .project-item.active .project-item-num {
+    color: var(--accent-project);
+  }
+
+  .project-item-name {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3vw, 38px);
+    line-height: 1.05;
+    color: var(--ink-light-muted);
+    transition: color 0.25s ease;
+    display: block;
+  }
+
+  .project-item.active .project-item-name,
+  .project-item:hover .project-item-name {
+    color: var(--ink-light);
+  }
+
+  .project-item-role {
+    font-size: 13px;
+    color: var(--ink-light-muted);
+    display: block;
+    margin-top: 4px;
+  }
+
+  .project-item-year {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-light-muted);
+  }
+
+  /* Active Project Showcase with Real WebP Image */
+  .project-preview {
+    grid-column: 6 / -1;
+    border-top: 2px solid var(--accent-project);
+    padding-top: 24px;
+    transition: border-color 0.4s ease;
+  }
+
+  .preview-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background: #14171D;
+    border: 1px solid var(--hair-dark);
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+
+  .preview-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    transition: transform 0.6s var(--ease-editorial), opacity 0.35s ease;
+  }
+
+  .preview-media:hover .preview-img {
+    transform: scale(1.03);
+  }
+
+  .preview-media-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(13, 15, 18, 0.72) 0%, rgba(13, 15, 18, 0.16) 45%, rgba(13, 15, 18, 0.88) 100%);
+    pointer-events: none;
+  }
+
+  .preview-media-top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #E2E5EC;
+  }
+
+  .preview-media-bottom {
+    position: relative;
+    z-index: 2;
+  }
+
+  .preview-personality {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent-project);
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .preview-asset-caption {
+    font-size: 14px;
+    color: var(--ink-light);
+    max-width: 54ch;
+  }
+
+  .preview-copy-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+
+  .preview-copy-block h4 {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-project);
+    margin-bottom: 6px;
+  }
+
+  .preview-copy-block p {
+    font-size: 14px;
+    color: #D2D5DC;
+    line-height: 1.56;
+  }
+
+  .preview-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-top: 18px;
+    border-top: 1px solid var(--hair-dark);
+  }
+
+  .preview-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .preview-tags {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-light-muted);
+  }
+
+  /* Full 17-Page Archive Filterable Strip */
+  .archive-block {
+    margin-top: 84px;
+    padding-top: 40px;
+    border-top: 1px solid var(--hair-dark);
+  }
+
+  .archive-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .archive-top h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 32px;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .filter-btn {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 7px 12px;
+    border: 1px solid var(--hair-dark);
+    color: var(--ink-light-muted);
+    transition: all 0.2s ease;
+  }
+
+  .filter-btn.active {
+    background: var(--ink-light);
+    color: var(--bg-dark);
+    border-color: var(--ink-light);
+  }
+
+  .archive-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  .archive-table th {
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-light-muted);
+    padding: 12px 12px 12px 0;
+    border-bottom: 1px solid var(--hair-dark);
+    font-weight: 400;
+  }
+
+  .archive-table td {
+    padding: 14px 12px 14px 0;
+    border-bottom: 1px solid var(--hair-dark);
+    color: #D2D5DC;
+    vertical-align: middle;
+  }
+
+  .archive-brand-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--ink-light);
+    font-weight: 600;
+  }
+
+  .archive-thumb {
+    width: 48px;
+    height: 32px;
+    object-fit: cover;
+    border: 1px solid var(--hair-dark);
+    background: #171A21;
+    flex-shrink: 0;
+  }
+
+  .archive-link {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+  }
+
+  .archive-link:hover {
+    color: var(--ink-light);
+  }
+
+  /* =========================================================
+     SECTION 4: INNOVACIÓN E IA APLICADA A NEGOCIO
+  ========================================================= */
+  .section-ai {
+    background: #12151B;
+    color: var(--ink-light);
+    padding: 112px var(--gutter);
+    border-bottom: 1px solid var(--hair-dark);
+  }
+
+  .ai-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+
+  .ai-tab-btn {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 10px 16px;
+    border: 1px solid var(--hair-dark);
+    color: var(--ink-light-muted);
+    transition: all 0.2s ease;
+  }
+
+  .ai-tab-btn.active {
+    border-color: var(--accent);
+    color: var(--ink-light);
+    background: rgba(200, 155, 60, 0.12);
+  }
+
+  .ai-panel {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 36px;
+    padding-top: 28px;
+    border-top: 1px solid var(--hair-dark);
+  }
+
+  .ai-panel-left {
+    grid-column: 1 / span 6;
+  }
+
+  .ai-panel-left h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(30px, 3.2vw, 42px);
+    line-height: 1.08;
+    margin-bottom: 16px;
+  }
+
+  .ai-panel-left p {
+    font-size: 16px;
+    color: #D2D5DC;
+    margin-bottom: 20px;
+  }
+
+  .ai-split-rule {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--hair-dark);
+  }
+
+  .ai-split-rule h4 {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+
+  .ai-split-rule p {
+    font-size: 14px;
+    color: var(--ink-light-muted);
+    margin-bottom: 0;
+  }
+
+  .ai-panel-right {
+    grid-column: 7 / -1;
+    border: 1px solid var(--hair-dark);
+    background: var(--bg-dark);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .ai-visual-wrap {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 1px solid var(--hair-dark);
+    background: #14171D;
+  }
+
+  .ai-visual-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ai-flow-step {
+    padding: 10px 0;
+    border-top: 1px solid var(--hair-dark);
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 12px;
+    font-size: 14px;
+  }
+
+  .ai-flow-step:first-of-type {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .ai-flow-idx {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent);
+  }
+
+  /* =========================================================
+     SECTION 5: TRAYECTORIA REAL + CONTACTO EJECUTIVO
+  ========================================================= */
+  .section-contact {
+    background: var(--bg-dark);
+    padding: 112px var(--gutter) 72px;
+  }
+
+  .timeline-list {
+    margin-bottom: 84px;
+  }
+
+  .timeline-row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 24px;
+    padding: 26px 0;
+    border-top: 1px solid var(--hair-dark);
+  }
+
+  .timeline-row:last-child {
+    border-bottom: 1px solid var(--hair-dark);
+  }
+
+  .timeline-period {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--accent);
+    padding-top: 4px;
+  }
+
+  .timeline-body h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .timeline-org {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-light-muted);
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .timeline-body p {
+    font-size: 15px;
+    color: #D2D5DC;
+    max-width: 68ch;
+  }
+
+  .contact-cta-band {
+    padding-top: 48px;
+    border-top: 1px solid var(--hair-dark);
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 32px;
+    align-items: end;
+  }
+
+  .contact-left {
+    grid-column: 1 / span 7;
+  }
+
+  .contact-left h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(38px, 5vw, 68px);
+    line-height: 1.02;
+    margin-bottom: 18px;
+  }
+
+  .contact-right {
+    grid-column: 8 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .contact-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--hair-dark);
+    font-size: 14px;
+  }
+
+  .contact-row span {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-light-muted);
+  }
+
+  .site-footer {
+    margin-top: 72px;
+    padding-top: 24px;
+    border-top: 1px solid var(--hair-dark);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-light-muted);
+  }
+
+  /* =========================================================
+     MODALS (CASE STUDY DRAWER & EXECUTIVE CV PREVIEW)
+  ========================================================= */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(8, 10, 13, 0.86);
+    backdrop-filter: blur(8px);
+    overflow-y: auto;
+    padding: 40px var(--gutter);
+  }
+
+  .modal-backdrop.open {
+    display: block;
+  }
+
+  .modal-sheet {
+    max-width: 960px;
+    margin: 0 auto;
+    background: var(--bg-paper);
+    color: var(--ink-dark);
+    padding: clamp(28px, 5vw, 56px);
+    position: relative;
+  }
+
+  .modal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--hair-light);
+    margin-bottom: 24px;
+  }
+
+  .modal-close {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 8px 14px;
+    border: 1px solid var(--hair-light);
+    color: var(--ink-dark);
+  }
+
+  .modal-close:hover {
+    background: var(--ink-dark);
+    color: var(--bg-paper);
+  }
+
+  .modal-sheet h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(34px, 4vw, 52px);
+    line-height: 1.06;
+    margin-bottom: 12px;
+  }
+
+  .modal-meta {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-dark-muted);
+    margin-bottom: 22px;
+  }
+
+  .modal-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .modal-gallery img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border: 1px solid var(--hair-light);
+  }
+
+  .modal-section {
+    padding: 18px 0;
+    border-top: 1px solid var(--hair-light);
+  }
+
+  .modal-section h3 {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-dark);
+    margin-bottom: 8px;
+  }
+
+  .modal-section p,
+  .modal-section li {
+    font-size: 15px;
+    color: var(--ink-dark-muted);
+    line-height: 1.6;
+  }
+
+  .modal-section ul {
+    padding-left: 18px;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 120;
+    background: var(--ink-light);
+    color: var(--bg-dark);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 12px 18px;
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 980px) {
+    .nav-links,
+    .brand-tag,
+    .ctrl-pill {
+      display: none;
+    }
+    .menu-toggle {
+      display: inline-block;
+    }
+    .hero {
+      min-height: auto;
+      padding-top: 96px;
+      padding-bottom: 56px;
+    }
+    .hero-copy-col,
+    .hero-reel-col,
+    .sec-index,
+    .sec-title-wrap,
+    .pillars-left,
+    .pillars-right,
+    .project-list,
+    .project-preview,
+    .ai-panel-left,
+    .ai-panel-right,
+    .contact-left,
+    .contact-right {
+      grid-column: 1 / -1;
+    }
+    .preview-copy-grid,
+    .ai-split-rule,
+    .modal-gallery {
+      grid-template-columns: 1fr;
+    }
+    .timeline-row {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- EXECUTIVE NAVIGATION -->
+  <header class="site-header">
+    <a href="#inicio" class="brand-mark">
+      <span class="brand-name">Luis Parisotto</span>
+      <span class="brand-tag">PORTFOLIO V2 · ASSETS REALES</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#perfil">Perfil gerencial</a>
+      <a href="#proyectos">Proyectos (17)</a>
+      <a href="#ia">IA &amp; Sistemas</a>
+      <a href="#trayectoria">Trayectoria</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button type="button" id="toggle-webgl" class="ctrl-pill" aria-pressed="true" title="Activar o desactivar shader WebGL de portada">WebGL: ON</button>
+      <button type="button" id="toggle-motion" class="ctrl-pill" aria-pressed="false" title="Alternar modo de movimiento reducido">Motion: FULL</button>
+      <button type="button" id="open-cv-nav" class="btn-cv">CV Gerencial</button>
+      <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer">Menú</button>
+    </div>
+  </header>
+
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Menú móvil">
+    <a href="#perfil" class="mobile-nav-link">Perfil gerencial</a>
+    <a href="#proyectos" class="mobile-nav-link">Proyectos (17)</a>
+    <a href="#ia" class="mobile-nav-link">IA &amp; Sistemas</a>
+    <a href="#trayectoria" class="mobile-nav-link">Trayectoria</a>
+    <a href="#contacto" class="mobile-nav-link">Contacto</a>
+    <div style="display:flex; gap:10px; margin-top:8px;">
+      <button type="button" id="mobile-toggle-motion" class="ctrl-pill" style="display:inline-block;">Movimiento reducido</button>
+      <button type="button" id="open-cv-mobile" class="btn-cv">Ver CV Gerencial</button>
+    </div>
+  </nav>
+
+  <!-- HERO: 55% EDITORIAL CINEMATOGRÁFICO + 20% WEBGL CONTROLADO -->
+  <section id="inicio" class="hero">
+    <div class="hero-fallback-grid" aria-hidden="true"></div>
+    <canvas id="webgl-canvas" aria-hidden="true"></canvas>
+
+    <div class="hero-inner">
+      <div class="hero-meta-row reveal-hero">
+        <span>SAN MIGUEL DE TUCUMÁN, ARGENTINA · REMOTO (GMT-3)</span>
+        <span>DISPONIBILIDAD ESPEJO ESPAÑA / LATAM · REUNIONES EN ESPAÑOL</span>
+      </div>
+
+      <h1 class="hero-title reveal-hero">
+        Dirección de Marketing, <em>criterio comercial</em> y ejecución creativa con IA.
+      </h1>
+
+      <div class="hero-grid">
+        <div class="hero-copy-col reveal-hero">
+          <p class="hero-lead">
+            Combino más de 13 años de gestión comercial regional B2B en medios de pago con dirección de marketing, branding, Meta Ads y desarrollo de soluciones digitales asistidas por inteligencia artificial.
+          </p>
+          <div class="hero-ctas">
+            <a href="#proyectos" class="btn-primary">Explorar 17 proyectos reales &rarr;</a>
+            <button type="button" id="open-cv-hero" class="btn-outline">Ver CV Gerencial (ATS)</button>
+          </div>
+          <div class="hero-facts">
+            <div>
+              <span class="hero-fact-label">ENFOQUE DE ROL</span>
+              <span class="hero-fact-val">Gerente / Director / Head of Marketing</span>
+            </div>
+            <div>
+              <span class="hero-fact-label">DIFERENCIAL EJECUTIVO</span>
+              <span class="hero-fact-val">Negocio B2B + Dirección Creativa + IA</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-reel-col reveal-hero">
+          <div class="reel-frame">
+            <video id="reel-video" class="reel-video" muted playsinline loop preload="metadata"></video>
+            <div class="reel-scrim" aria-hidden="true"></div>
+            <div class="reel-top">
+              <span id="reel-path">assets/24/barbie-campania.mp4</span>
+              <span class="asset-badge">VIDEO REAL · RAMA GEMINI</span>
+            </div>
+            <div class="reel-center">
+              <span id="reel-scene-label" class="reel-scene-label">REEL 01 · 24 STREET</span>
+              <h2 id="reel-scene-title" class="reel-scene-title">Campaña Barbie — Dirección de marketing y despliegue audiovisual</h2>
+              <p id="reel-scene-desc" class="reel-scene-desc">Recurso real del repositorio con poster optimizado WebP y pausa automática en modo movimiento reducido.</p>
+            </div>
+            <div class="reel-controls">
+              <div class="reel-chapters" role="tablist" aria-label="Videos reales del repositorio">
+                <button type="button" class="reel-ch-btn active" data-reel="0">01 · 24 Street</button>
+                <button type="button" class="reel-ch-btn" data-reel="1">02 · Mr John's</button>
+                <button type="button" class="reel-ch-btn" data-reel="2">03 · 24 Centro</button>
+                <button type="button" class="reel-ch-btn" data-reel="3">04 · Qué Mila</button>
+              </div>
+              <span id="reel-status" style="font-family:var(--font-mono); font-size:11px; color:#D7D9DF;">MP4 + POSTER WEBP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: 25% MONOGRAFÍA EJECUTIVA (LIENZO CLARO) -->
+  <section id="perfil" class="section-monograph">
+    <div class="container">
+      <div class="sec-header reveal-up">
+        <div class="sec-index">01 / POSICIONAMIENTO GERENCIAL</div>
+        <div class="sec-title-wrap">
+          <h2 class="sec-title">Estrategia comercial primero. Diseño y tecnología como ventaja de conducción.</h2>
+          <p class="sec-subtitle">Mi valor para una dirección o gerencia no es reemplazar a un equipo operativo, sino alinear objetivos de negocio, campañas, proveedores y herramientas de IA bajo un mismo criterio.</p>
+        </div>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillars-left reveal-up">
+          <blockquote class="exec-quote">
+            “Comprender la calle B2B y dominar la dirección creativa evita la desconexión habitual entre marketing que solo se ve bien y ventas que necesitan resultados.”
+          </blockquote>
+          <div class="edu-box">
+            <h3>Formación y bases verificadas</h3>
+            <div class="edu-item">
+              <strong>Ingeniería en Sistemas — Universidad Nacional de Tucumán (UNT)</strong>
+              Estudios universitarios cursados (sin título obtenido). Base de pensamiento analítico y arquitectura de soluciones.
+            </div>
+            <div class="edu-item">
+              <strong>Programa de Formación Profesional — Círculo Sardo</strong>
+              Capacitación en globalización, MERCOSUR, comercialización e idiomas (italiano y portugués).
+            </div>
+            <div class="edu-item">
+              <strong>Idiomas</strong>
+              Español nativo · Inglés básico (operación y reuniones en español).
+            </div>
+          </div>
+        </div>
+
+        <div class="pillars-right reveal-up">
+          <div class="pillar-row">
+            <span class="pillar-num">01</span>
+            <div>
+              <h3>Dirección y estrategia de marketing</h3>
+              <p>Planificación anual y mensual de campañas, lanzamientos, promociones, calendarios multicanal y experiencia práctica en Meta Ads orientados a tracción comercial.</p>
+            </div>
+          </div>
+          <div class="pillar-row">
+            <span class="pillar-num">02</span>
+            <div>
+              <h3>Experiencia comercial regional B2B</h3>
+              <p>Trayectoria sostenida (2008–2021) en DISCAR | Visa Argentina – Prisma Medios de Pago (LaPos, actualmente Payway) gestionando cartera de comercios y operaciones en cinco provincias del NOA.</p>
+            </div>
+          </div>
+          <div class="pillar-row">
+            <span class="pillar-num">03</span>
+            <div>
+              <h3>Liderazgo, coordinación y desarrollo empresarial</h3>
+              <p>Supervisión regional de vendedores y técnicos, capacitación de equipos comerciales, coordinación de imprentas, productoras audiovisuales y proveedores digitales.</p>
+            </div>
+          </div>
+          <div class="pillar-row">
+            <span class="pillar-num">04</span>
+            <div>
+              <h3>Dirección creativa y comunicación visual</h3>
+              <p>Construcción de identidad, branding, packaging, gráfica de espacios y producción audiovisual (Photoshop, CorelDRAW, CapCut y Canva avanzados; Illustrator y Premiere intermedios).</p>
+            </div>
+          </div>
+          <div class="pillar-row">
+            <span class="pillar-num">05</span>
+            <div>
+              <h3>Tecnología e inteligencia artificial aplicada</h3>
+              <p>Uso cotidiano avanzado de IA (ChatGPT Projects, Gemini) y prototipado de soluciones operativas web asistidas por IA para acelerar entregas y resolver cuellos de botella reales.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: PROYECTOS DESTACADOS + ARCHIVO DE 17 PÁGINAS REALES -->
+  <section id="proyectos" class="section-projects">
+    <div class="container">
+      <div class="sec-header-dark reveal-up">
+        <div class="sec-index">02 / CASOS ESTRATÉGICOS Y ARCHIVO</div>
+        <div class="sec-title-wrap">
+          <h2 class="sec-title">Casos con personalidad visual propia y acceso directo a las 17 páginas reales.</h2>
+          <p class="sec-subtitle">Cada proyecto destacado cambia el acento del escenario usando tus imágenes WebP reales de <code>assets/</code> y enlaza directo a su página HTML existente en el repositorio.</p>
+        </div>
+      </div>
+
+      <div class="projects-stage">
+        <div class="project-list" role="tablist" aria-label="Proyectos destacados">
+          <button type="button" class="project-item active" data-project="24street" role="tab" aria-selected="true">
+            <span class="project-item-num">01</span>
+            <div>
+              <span class="project-item-name">24 Street</span>
+              <span class="project-item-role">Dirección de marketing integral · Gastronomía y eventos</span>
+            </div>
+            <span class="project-item-year">2025–2026</span>
+          </button>
+
+          <button type="button" class="project-item" data-project="medrano" role="tab" aria-selected="false">
+            <span class="project-item-num">02</span>
+            <div>
+              <span class="project-item-name">Artist Medrano</span>
+              <span class="project-item-role">Solución operativa con IA y tecnología · App diagnóstica</span>
+            </div>
+            <span class="project-item-year">2025–2026</span>
+          </button>
+
+          <button type="button" class="project-item" data-project="crazyjump" role="tab" aria-selected="false">
+            <span class="project-item-num">03</span>
+            <div>
+              <span class="project-item-name">Crazy Park / Jumpark</span>
+              <span class="project-item-role">Dirección de arte, mural gran formato y sistemas visuales</span>
+            </div>
+            <span class="project-item-year">2025–2026</span>
+          </button>
+
+          <button type="button" class="project-item" data-project="quemila" role="tab" aria-selected="false">
+            <span class="project-item-num">04</span>
+            <div>
+              <span class="project-item-name">Qué Mila / Bobo!</span>
+              <span class="project-item-role">Identidad visual y despliegue de piezas comerciales</span>
+            </div>
+            <span class="project-item-year">2024–2025</span>
+          </button>
+        </div>
+
+        <div class="project-preview" id="project-preview">
+          <div class="preview-media">
+            <img id="pv-img" class="preview-img" src="" alt="Vista previa del proyecto">
+            <div class="preview-media-scrim" aria-hidden="true"></div>
+            <div class="preview-media-top">
+              <span id="pv-code">CASO 01 · PERSONALIDAD NOCTURNA / HOSPITALITY</span>
+              <span class="asset-badge" id="pv-asset-path">assets/24/espacio-01.webp</span>
+            </div>
+            <div class="preview-media-bottom">
+              <span class="preview-personality" id="pv-personality">Acento dinámico: #C89B3C · Atmósfera cálida de hospitalidad</span>
+              <p class="preview-asset-caption" id="pv-caption"></p>
+            </div>
+          </div>
+
+          <div class="preview-copy-grid">
+            <div class="preview-copy-block">
+              <h4>Desafío y objetivo</h4>
+              <p id="pv-challenge"></p>
+            </div>
+            <div class="preview-copy-block">
+              <h4>Rol y decisiones clave</h4>
+              <p id="pv-decisions"></p>
+            </div>
+          </div>
+
+          <div class="preview-footer">
+            <span class="preview-tags" id="pv-tags"></span>
+            <div class="preview-actions">
+              <button type="button" id="open-case-btn" class="btn-outline">Resumen rápido</button>
+              <a id="pv-page-link" href="#proyectos" target="_blank" rel="noopener noreferrer" class="btn-primary">Abrir página del caso &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FULL 17-PAGE ARCHIVE -->
+      <div class="archive-block reveal-up">
+        <div class="archive-top">
+          <h3>Archivo completo — 17 páginas reales del repositorio</h3>
+          <div class="filter-bar" role="group" aria-label="Filtrar archivo de proyectos">
+            <button type="button" class="filter-btn active" data-filter="all">Todos (17)</button>
+            <button type="button" class="filter-btn" data-filter="marketing">Marketing &amp; Dirección</button>
+            <button type="button" class="filter-btn" data-filter="branding">Identidad &amp; Gráfica</button>
+            <button type="button" class="filter-btn" data-filter="tech">Tecnología &amp; Digital</button>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table class="archive-table">
+            <thead>
+              <tr>
+                <th>Marca / Proyecto</th>
+                <th>Rubro</th>
+                <th>Foco principal</th>
+                <th>Página HTML</th>
+              </tr>
+            </thead>
+            <tbody id="archive-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: INNOVACIÓN E IA APLICADA A NEGOCIO -->
+  <section id="ia" class="section-ai">
+    <div class="container">
+      <div class="sec-header-dark reveal-up">
+        <div class="sec-index">03 / INNOVACIÓN E INTELIGENCIA ARTIFICIAL</div>
+        <div class="sec-title-wrap">
+          <h2 class="sec-title">IA con criterio directivo: soluciones reales, sin humo técnico.</h2>
+          <p class="sec-subtitle">Diferencio con transparencia lo que decido y dirijo con criterio propio de los procesos acelerados con herramientas de inteligencia artificial.</p>
+        </div>
+      </div>
+
+      <div class="ai-tabs" role="tablist" aria-label="Capacidades de IA aplicada">
+        <button type="button" class="ai-tab-btn active" data-ai="ops" role="tab" aria-selected="true">01 · Soluciones operativas (Artist Medrano)</button>
+        <button type="button" class="ai-tab-btn" data-ai="visual" role="tab" aria-selected="false">02 · Producción visual asistida</button>
+        <button type="button" class="ai-tab-btn" data-ai="strategy" role="tab" aria-selected="false">03 · Auditoría y sistemas de trabajo</button>
+      </div>
+
+      <div class="ai-panel" id="ai-panel">
+        <div class="ai-panel-left">
+          <h3 id="ai-title"></h3>
+          <p id="ai-desc"></p>
+          <div class="ai-split-rule">
+            <div>
+              <h4>Dirección humana</h4>
+              <p id="ai-human"></p>
+            </div>
+            <div>
+              <h4>Aceleración con IA</h4>
+              <p id="ai-assist"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="ai-panel-right">
+          <div>
+            <div class="ai-visual-wrap">
+              <img id="ai-img" class="ai-visual-img" src="" alt="Referencia visual del flujo con IA">
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:10px; flex-wrap:wrap;">
+              <span class="asset-badge" id="ai-badge"></span>
+              <span style="font-size:12px; color:var(--ink-light-muted);" id="ai-note"></span>
+            </div>
+          </div>
+          <div id="ai-steps"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: TRAYECTORIA REAL + CONTACTO EJECUTIVO -->
+  <section id="trayectoria" class="section-contact">
+    <div class="container">
+      <div class="sec-header-dark reveal-up">
+        <div class="sec-index">04 / EVOLUCIÓN PROFESIONAL VERIFICADA</div>
+        <div class="sec-title-wrap">
+          <h2 class="sec-title">Cronología fiel: de la supervisión comercial regional a la dirección de marketing.</h2>
+          <p class="sec-subtitle">Cada etapa refleja el alcance real desempeñado, respetando la evolución de responsabilidades entre 2008 y 2026.</p>
+        </div>
+      </div>
+
+      <div class="timeline-list reveal-up">
+        <div class="timeline-row">
+          <div class="timeline-period">2025 – 2026</div>
+          <div class="timeline-body">
+            <h3>Dirección de Marketing y Comunicación de Marcas</h3>
+            <span class="timeline-org">24 Street (2025) · Dirección de Marketing en 24 Street y Mr John's &amp; Warhol (2026)</span>
+            <p>Conducción integral de campañas, promociones, eventos, contenidos, Meta Ads, packaging y coordinación de producción gráfica y audiovisual dentro de la evolución de proyectos del período 2021–octubre 2026.</p>
+          </div>
+        </div>
+
+        <div class="timeline-row">
+          <div class="timeline-period">2021 – OCT 2026</div>
+          <div class="timeline-body">
+            <h3>Diseño Digital, Comunicación Estratégica y Proyectos</h3>
+            <span class="timeline-org">Concilio &amp; Sarralde (incluyendo comunicación tecnológica/institucional para DIRAC) y marcas atendidas</span>
+            <p>Evolución progresiva desde comunicación institucional y diseño comercial hasta coordinación de campañas, identidad de marca, cartas digitales, producción audiovisual y soluciones digitales asistidas por IA.</p>
+          </div>
+        </div>
+
+        <div class="timeline-row">
+          <div class="timeline-period">2008 – 2021</div>
+          <div class="timeline-body">
+            <h3>Gestión Comercial B2B y Supervisión Regional</h3>
+            <span class="timeline-org">DISCAR | Visa Argentina – Prisma Medios de Pago (LaPos, actualmente Payway) · NOA</span>
+            <p>Desarrollo de cartera B2B, adhesión de comercios, asesoramiento en soluciones POS, seguimiento de objetivos y coordinación de vendedores y técnicos en Tucumán, Salta, Jujuy, Catamarca y La Rioja. <em>(Payway se cita solo como referencia actual del negocio de adquirencia).</em></p>
+          </div>
+        </div>
+      </div>
+
+      <div id="contacto" class="contact-cta-band reveal-up">
+        <div class="contact-left">
+          <h2>Conversemos sobre el crecimiento de tu marca.</h2>
+          <p style="color:var(--ink-light-muted); max-width:54ch; margin-bottom:28px;">
+            Disponible para posiciones de Gerencia, Dirección o Head of Marketing en modalidad 100 % remota (LATAM, España en horario temprano y mercado hispano de EE. UU.).
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <button type="button" id="copy-email-btn" class="btn-primary">Copiar correo electrónico</button>
+            <button type="button" id="open-cv-footer" class="btn-outline">Abrir CV Gerencial (ATS)</button>
+          </div>
+        </div>
+
+        <div class="contact-right">
+          <div class="contact-row">
+            <span>CORREO</span>
+            <a href="mailto:parisottoluis@gmail.com">parisottoluis@gmail.com</a>
+          </div>
+          <div class="contact-row">
+            <span>TELÉFONO / WHATSAPP</span>
+            <a href="tel:+5493813853435">+54 9 381 385 3435</a>
+          </div>
+          <div class="contact-row">
+            <span>LINKEDIN</span>
+            <span style="color:var(--accent);">[PLACEHOLDER · URL LINKEDIN VERIFICADA]</span>
+          </div>
+          <div class="contact-row">
+            <span>UBICACIÓN Y HORARIO</span>
+            <strong>Tucumán, Argentina (GMT-3 · 04:00–05:00 AM disponible)</strong>
+          </div>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <span>LUIS GERMÁN PARISOTTO · PORTFOLIO V2 (CONECTADO A ASSETS REALES DE portfolio-v2-gemini)</span>
+        <span id="perf-telemetry">TELEMETRÍA: VERIFICANDO DISPOSITIVO...</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- MODAL: CASE STUDY MONOGRAPH -->
+  <div id="case-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cm-title">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <span style="font-family:var(--font-mono); font-size:12px; color:var(--ink-dark-muted);" id="cm-kicker">MONOGRAFÍA DE CASO</span>
+        <button type="button" class="modal-close" data-close-modal="case-modal">Cerrar [ESC]</button>
+      </div>
+      <h2 id="cm-title">Título del caso</h2>
+      <div class="modal-meta" id="cm-meta"></div>
+      <div class="modal-gallery" id="cm-gallery"></div>
+
+      <div class="modal-section">
+        <h3>1. Contexto y problema comercial</h3>
+        <p id="cm-context"></p>
+      </div>
+      <div class="modal-section">
+        <h3>2. Rol personal y decisiones tomadas</h3>
+        <p id="cm-decisions"></p>
+      </div>
+      <div class="modal-section">
+        <h3>3. Proceso, entregables y método</h3>
+        <ul id="cm-deliverables"></ul>
+      </div>
+      <div class="modal-section" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+        <p style="margin:0; font-family:var(--font-mono); font-size:12px;" id="cm-page-note"></p>
+        <a id="cm-page-link" href="#proyectos" target="_blank" rel="noopener noreferrer" class="btn-primary" style="background:var(--ink-dark); color:var(--bg-paper);">Ir a la página HTML completa &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EXECUTIVE CV PREVIEW (ATS STRUCTURE) -->
+  <div id="cv-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cv-title">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <span style="font-family:var(--font-mono); font-size:12px; color:var(--ink-dark-muted);">VISTA PREVIA · ESTRUCTURA CV GERENCIAL ATS (HASTA 2 PÁGINAS)</span>
+        <button type="button" class="modal-close" data-close-modal="cv-modal">Cerrar [ESC]</button>
+      </div>
+      <h2 id="cv-title">Luis Germán Parisotto</h2>
+      <div class="modal-meta">Gerente de Marketing | Director de Marketing y Estrategia Comercial B2B | Branding, Meta Ads e IA Aplicada · San Miguel de Tucumán, Argentina (Remoto · GMT-3)</div>
+
+      <div class="modal-section">
+        <h3>Orden de protagonismo consensuado</h3>
+        <ul>
+          <li><strong>1. Dirección y estrategia de marketing:</strong> Planificación de campañas, promociones, posicionamiento de marca y experiencia práctica en Meta Ads.</li>
+          <li><strong>2. Experiencia comercial regional B2B:</strong> DISCAR | Visa Argentina – Prisma Medios de Pago (LaPos, actualmente Payway), 2008–2021, en 5 provincias del NOA.</li>
+          <li><strong>3. Liderazgo, coordinación y desarrollo empresarial:</strong> Supervisión de vendedores y técnicos, capacitación, negociación y conducción de proveedores.</li>
+          <li><strong>4. Dirección creativa y comunicación:</strong> Identidad visual, packaging, piezas publicitarias y dirección audiovisual.</li>
+          <li><strong>5. Tecnología e inteligencia artificial:</strong> Uso cotidiano avanzado de IA y soluciones operativas digitales (caso Artist Medrano).</li>
+        </ul>
+      </div>
+
+      <div class="modal-section">
+        <h3>Formación confirmada</h3>
+        <ul>
+          <li><strong>Universidad Nacional de Tucumán (UNT):</strong> Ingeniería en Sistemas (estudios universitarios cursados, sin título obtenido).</li>
+          <li><strong>Círculo Sardo:</strong> Programa de formación profesional en globalización, MERCOSUR, comercialización, italiano y portugués.</li>
+        </ul>
+      </div>
+
+      <div class="modal-section" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+        <p style="margin:0;"><strong>[PLACEHOLDER · PDF CV GERENCIAL]:</strong> Enlazar al archivo PDF ATS definitivo cuando se cierre la versión final.</p>
+        <button type="button" id="copy-cv-summary" class="btn-primary" style="background:var(--ink-dark); color:var(--bg-paper);">Copiar resumen ejecutivo</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function() {
+  /* =========================================================
+     AUTO-RESOLUTION: RELATIVE PATHS IN REPO / RAW GITHUB IN PREVIEW
+  ========================================================= */
+  const IS_REPO_HOST = location.hostname === 'parisluis.github.io' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  const ASSET_BASE = IS_REPO_HOST ? '' : 'https://raw.githubusercontent.com/Parisluis/portfolio-luis-parisotto/portfolio-v2-gemini/';
+  const PAGE_BASE = IS_REPO_HOST ? '' : 'https://parisluis.github.io/portfolio-luis-parisotto/';
+
+  const assetUrl = (relPath) => ASSET_BASE + relPath;
+  const pageUrl = (htmlFile) => PAGE_BASE + htmlFile;
+
+  /* =========================================================
+     REAL REPO ASSETS & 17 REAL HTML PAGES (portfolio-v2-gemini)
+  ========================================================= */
+  const REEL_SCENES = [
+    {
+      video: "assets/24/barbie-campania.mp4",
+      poster: "assets/24/barbie-poster.webp",
+      label: "REEL 01 · 24 STREET",
+      title: "Campaña Barbie — Dirección de marketing y despliegue audiovisual",
+      desc: "Video real de campaña en 24 Street con poster WebP liviano y pausa automática en modo movimiento reducido."
+    },
+    {
+      video: "assets/mr-johns/noche.mp4",
+      poster: "assets/mr-johns/noche-poster.webp",
+      label: "REEL 02 · MR JOHN'S & WARHOL",
+      title: "Atmósfera nocturna, eventos y comunicación de marca",
+      desc: "Producción real de Mr John's & Warhol integrada en la dirección de marketing 2026."
+    },
+    {
+      video: "assets/24/centro.mp4",
+      poster: "assets/24/centro-0.webp",
+      label: "REEL 03 · 24 STREET CENTRO",
+      title: "Presencia en sucursales, gráfica espacial y experiencia física",
+      desc: "Despliegue de identidad y comunicación en sucursal Centro de 24 Street."
+    },
+    {
+      video: "assets/qmb-inauguracion-teaser.mp4",
+      poster: "assets/video-poster.jpg",
+      label: "REEL 04 · QUÉ MILA / BOBO!",
+      title: "Teaser de inauguración y posicionamiento comercial",
+      desc: "Lanzamiento audiovisual y sistema de identidad comercial para Qué Mila / Bobo!."
+    }
+  ];
+
+  const PROJECTS = {
+    "24street": {
+      name: "24 Street",
+      page: "24-street.html",
+      year: "2025–2026",
+      accent: "#C89B3C",
+      accentSoft: "rgba(200, 155, 60, 0.16)",
+      code: "CASO 01 · PERSONALIDAD NOCTURNA / HOSPITALITY",
+      personality: "Acento dinámico: #C89B3C · Atmósfera cálida de hospitalidad y eventos",
+      cover: "assets/24/espacio-01.webp",
+      gallery: ["assets/24/espacio-01.webp", "assets/24/abasto-1.webp", "assets/24/caja-mundial.webp"],
+      caption: "Fotografía real de sucursales, packaging y campañas de 24 Street.",
+      challenge: "Ordenar y conducir la comunicación integral de marca, promociones, eventos, packaging y presencia en sucursales bajo una línea comercial coherente.",
+      decisions: "Evolución desde gestión de marketing en 2025 hacia dirección de marketing en 2026 (24 Street y Mr John's & Warhol): planificación promocional, coordinación de proveedores, contenidos y pauta práctica en Meta Ads.",
+      tags: "Dirección de Marketing · Meta Ads · Packaging · Eventos · Sucursales",
+      deliverables: [
+        "Planificación integral de campañas promocionales y calendario de eventos.",
+        "Dirección creativa y coordinación de piezas gráficas, audiovisuales y packaging.",
+        "Operación práctica en Meta Ads para difusión de promociones y eventos.",
+        "Estandarización visual en sucursales, cartas digitales y canales sociales."
+      ]
+    },
+    "medrano": {
+      name: "Artist Medrano",
+      page: "artist-medrano.html",
+      year: "2025–2026",
+      accent: "#2A8C82",
+      accentSoft: "rgba(42, 140, 130, 0.18)",
+      code: "CASO 02 · PERSONALIDAD CLÍNICA / SISTEMA OPERATIVO IA",
+      personality: "Acento dinámico: #2A8C82 · Precisión funcional, diagnóstico y tecnología aplicada",
+      cover: "assets/artist-medrano/color.webp",
+      gallery: ["assets/artist-medrano/color.webp"],
+      caption: "Identidad visual y solución operativa con app de diagnóstico capilar (GitHub Pages + Google Sheets).",
+      challenge: "Resolver una necesidad operativa concreta del salón: registrar diagnósticos capilares y recuperar el historial de atención de forma rápida sin depender de software costoso.",
+      decisions: "Además de contenidos y producción audiovisual, diseñé e implementé una solución digital funcional sobre GitHub Pages y Google Sheets asistida por IA.",
+      tags: "Innovación IA · GitHub Pages · Google Sheets · Contenidos · Audiovisual",
+      deliverables: [
+        "Aplicación web de diagnóstico capilar con buscador rápido e historial estructurado.",
+        "Integración práctica con Google Sheets como base de registro accesible para el negocio.",
+        "Producción de contenidos y piezas audiovisuales alineadas a la identidad del salón."
+      ]
+    },
+    "crazyjump": {
+      name: "Crazy Park / Jumpark",
+      page: "crazy-park.html",
+      year: "2025–2026",
+      accent: "#D94E34",
+      accentSoft: "rgba(217, 78, 52, 0.18)",
+      code: "CASO 03 · PERSONALIDAD CINÉTICA / ENTRETENIMIENTO",
+      personality: "Acento dinámico: #D94E34 · Energía espacial, gran formato y dirección de arte",
+      cover: "assets/crazy-park/panorama.webp",
+      gallery: ["assets/crazy-park/panorama.webp", "assets/crazy-park/entrada.webp", "assets/jumpark/mural.webp"],
+      caption: "Panorámica real de Crazy Park, accesos, zona gamer y mural de gran formato de Jumpark.",
+      challenge: "Construir sistemas visuales reconocibles y de alto impacto espacial para parques de entretenimiento, acelerando la exploración visual sin perder coherencia de marca.",
+      decisions: "Dirección de arte, diseño de mural de gran formato, sistemas visuales y flujos de producción asistida por IA respetando composiciones aprobadas y criterios de marca.",
+      tags: "Dirección de Arte · Mural Gran Formato · Sistemas Visuales · IA Generativa",
+      deliverables: [
+        "Dirección de arte y desarrollo de sistema visual para espacios y comunicación.",
+        "Composición de mural de gran formato y piezas gráficas promocionales.",
+        "Producción visual asistida por IA con preservación de identidad y control de calidad."
+      ]
+    },
+    "quemila": {
+      name: "Qué Mila / Bobo!",
+      page: "que-mila-bobo.html",
+      year: "2024–2025",
+      accent: "#D4822A",
+      accentSoft: "rgba(212, 130, 42, 0.18)",
+      code: "CASO 04 · PERSONALIDAD COMERCIAL / BRANDING GASTRONÓMICO",
+      personality: "Acento dinámico: #D4822A · Identidad directa orientada a visibilidad y venta",
+      cover: "assets/dia.webp",
+      gallery: ["assets/dia.webp", "assets/noche.webp", "assets/carta.webp"],
+      caption: "Identidad visual diurna/nocturna, carta y despliegue comercial de Qué Mila / Bobo!.",
+      challenge: "Diferenciar propuestas gastronómicas en un mercado local muy competitivo mediante identidades memorables y aplicables a piezas comerciales cotidianas.",
+      decisions: "Diseño de identidad visual y sistemas de aplicación comercial pensados para sostener ritmo de publicación, claridad de oferta y reconocimiento inmediato.",
+      tags: "Branding · Identidad Visual · Gráfica Comercial · Fotografía y Retoque",
+      deliverables: [
+        "Desarrollo de identidad visual y lenguaje gráfico comercial.",
+        "Aplicaciones en piezas publicitarias, cartelería, redes sociales y material promocional.",
+        "Criterio visual consistente para campañas de venta directa."
+      ]
+    }
+  };
+
+  // ALL 17 REAL HTML PAGES IN portfolio-v2-gemini
+  const ARCHIVE_ITEMS = [
+    { brand: "24 Street", cat: "marketing", area: "Gastronomía y eventos", focus: "Dirección de marketing integral, campañas, Meta Ads, packaging y sucursales", page: "24-street.html", thumb: "assets/24/espacio-01.webp" },
+    { brand: "Mr John's & Warhol", cat: "marketing", area: "Hospitality y eventos", focus: "Dirección de marketing (2026), campañas, cartas, vinilos y audiovisual", page: "mr-johns.html", thumb: "assets/mr-johns/campaign-0-preview.webp" },
+    { brand: "Artist Medrano", cat: "tech", area: "Servicios / Salón", focus: "App de diagnóstico capilar (GitHub Pages + Sheets), contenidos y audiovisual", page: "artist-medrano.html", thumb: "assets/artist-medrano/color.webp" },
+    { brand: "Crazy Park / Crazy Jump", cat: "branding", area: "Entretenimiento", focus: "Dirección de arte, identidad espacial, zona gamer y producción asistida por IA", page: "crazy-park.html", thumb: "assets/crazy-park/panorama.webp" },
+    { brand: "Jumpark", cat: "branding", area: "Entretenimiento", focus: "Mural de gran formato, señalética, banderas y gráfica integral de parque", page: "jumpark.html", thumb: "assets/jumpark/mural.webp" },
+    { brand: "Qué Mila / Bobo!", cat: "branding", area: "Gastronomía", focus: "Identidad visual, teaser audiovisual, carta y despliegue comercial", page: "que-mila-bobo.html", thumb: "assets/dia.webp" },
+    { brand: "Concilio & Sarralde", cat: "marketing", area: "Servicios profesionales", focus: "Comunicación institucional y diseño corporativo (período 2021–oct 2026)", page: "concilio-sarralde.html", thumb: "assets/concilio/pagina-1.webp" },
+    { brand: "Liverpool Rooftop", cat: "marketing", area: "Hospitality", focus: "Comunicación de marca, cartas editoriales, fachada y renders", page: "liverpool.html", thumb: "assets/liverpool/ambiente.webp" },
+    { brand: "Cocineros Tucumanos", cat: "marketing", area: "Cultura gastronómica", focus: "Marca, contenidos y difusión digital", page: "cocineros-tucumanos.html", thumb: "assets/cocineros/marca.webp" },
+    { brand: "Cristo B", cat: "tech", area: "Gastronomía / Digital", focus: "Sistema de carta QR digital y aplicaciones de marca", page: "cristo-b.html", thumb: "assets/cristo-b/cristo-b-puerto-qr-2025.webp" },
+    { brand: "Metalar", cat: "tech", area: "Industria / Fundición", focus: "Web corporativa, gráfica sectorial y comunicación industrial", page: "metalar.html", thumb: "assets/metalar/portada-fundicion.webp" },
+    { brand: "Vigamix", cat: "tech", area: "Industria / Construcción", focus: "Identidad, isologo y arquitectura visual web de productos", page: "vigamix.html", thumb: "assets/vigamix/identidad.webp" },
+    { brand: "Super Ya", cat: "branding", area: "Retail / Comercio", focus: "Identidad, catálogo promocional y gift cards", page: "super-ya.html", thumb: "assets/super-ya/identidad.webp" },
+    { brand: "Terzo", cat: "branding", area: "Gastronomía / Bebidas", focus: "Identidad visual y fotografía de producto", page: "terzo.html", thumb: "assets/terzo/producto-tinto.webp" },
+    { brand: "TGT", cat: "branding", area: "Comercio", focus: "Identidad comercial y gráfica de frente", page: "tgt.html", thumb: "assets/tgt/frente-nuevo.webp" },
+    { brand: "Adán Reymundo", cat: "branding", area: "Marca personal / Eventos", focus: "Comunicación visual y piezas promocionales", page: "adan-reymundo.html", thumb: "assets/adan/placa-2.webp" },
+    { brand: "CPA", cat: "marketing", area: "Institucional", focus: "Presentaciones institucionales y piezas de comunicación", page: "cpa.html", thumb: "assets/cpa/diapositiva-1.webp" }
+  ];
+
+  const AI_TABS = {
+    ops: {
+      title: "Aplicación de diagnóstico capilar con buscador e historial",
+      desc: "Frente a una necesidad operativa real del salón Artist Medrano, diseñé e implementé una herramienta digital web sobre GitHub Pages y Google Sheets / Apps Script para registrar diagnósticos y consultar historiales de manera ágil.",
+      human: "Relevamiento del flujo real del negocio, arquitectura de información, diseño de interfaz, pruebas de uso y validación operativa.",
+      assist: "Asistencia en estructuración de código, depuración rápida y documentación técnica sin depender de un equipo de desarrollo externo.",
+      img: "assets/artist-medrano/color.webp",
+      badge: "assets/artist-medrano/color.webp",
+      note: "Sugerencia: sumar captura anonimizada de la app junto a este recurso.",
+      steps: [
+        "Detección del cuello de botella operativo en la atención diaria del cliente.",
+        "Diseño de estructura de datos en Google Sheets + interfaz web responsiva.",
+        "Validación de búsqueda rápida e historial desde celular en el punto de atención."
+      ]
+    },
+    visual: {
+      title: "Producción visual asistida preservando la identidad de marca",
+      desc: "Integro herramientas generativas en la exploración conceptual, retoque y adaptación de piezas comerciales (como Crazy Park / Jumpark y marcas gastronómicas), acelerando entregas sin perder dirección de arte.",
+      human: "Dirección de arte, composición final en Photoshop/CorelDRAW, control de marca y decisión sobre qué piezas pasan a producción.",
+      assist: "Generación de variantes controladas, iteración rápida de referencias visuales y restauración/adaptación de activos.",
+      img: "assets/jumpark/propuesta-mural.webp",
+      badge: "assets/jumpark/propuesta-mural.webp",
+      note: "Recurso real de propuesta de mural en Jumpark.",
+      steps: [
+        "Definición de brief comercial, referencias visuales y restricciones de marca.",
+        "Iteración controlada con IA preservando identidad y legibilidad.",
+        "Postproducción y cierre final con estándares de imprenta o pauta digital."
+      ]
+    },
+    strategy: {
+      title: "Sistemas de trabajo y auditoría con ChatGPT Projects y Gemini",
+      desc: "Utilizo IA a diario como infraestructura de análisis estratégico: documentación de procesos, auditorías de UX/comunicación, revisión de copy comercial y estructuración de campañas.",
+      human: "Criterio comercial B2B, priorización de negocio, validación con evidencia real y decisión final frente a clientes o equipos.",
+      assist: "Contraste de hipótesis, redacción iterativa, sistematización de hallazgos y aceleración de entregables ejecutivos.",
+      img: "assets/liverpool/renders-editorial-2024.webp",
+      badge: "assets/liverpool/renders-editorial-2024.webp",
+      note: "Recurso real de dirección editorial y visualización.",
+      steps: [
+        "Definición de fuente de verdad y reglas de evidencia (cero datos inventados).",
+        "Contraste de escenarios de campaña, mensajes y arquitectura digital.",
+        "Documentación accionable lista para equipo, proveedores o dirección."
+      ]
+    }
+  };
+
+  /* =========================================================
+     STATE & PERFORMANCE / MOTION CONTROLS
+  ========================================================= */
+  let activeProjectKey = "24street";
+  let activeReelIdx = 0;
+  let webglEnabled = true;
+  let reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isSmallScreen = () => window.innerWidth < 980;
+
+  if (isSmallScreen() || reducedMotion) {
+    webglEnabled = false;
+  }
+
+  const toggleWebglBtn = document.getElementById('toggle-webgl');
+  const toggleMotionBtn = document.getElementById('toggle-motion');
+  const mobileMotionBtn = document.getElementById('mobile-toggle-motion');
+  const telemetryEl = document.getElementById('perf-telemetry');
+  const webglCanvas = document.getElementById('webgl-canvas');
+  const reelVideoEl = document.getElementById('reel-video');
+
+  function syncReelPlayback() {
+    if (!reelVideoEl) return;
+    if (reducedMotion) {
+      reelVideoEl.pause();
+      document.getElementById('reel-status').textContent = 'PAUSADO (MOVIMIENTO REDUCIDO)';
+    } else {
+      const p = reelVideoEl.play();
+      if (p && p.catch) p.catch(() => {});
+      document.getElementById('reel-status').textContent = 'MP4 + POSTER WEBP';
+    }
+  }
+
+  function renderReelScene(idx) {
+    const s = REEL_SCENES[idx];
+    if (!s) return;
+    activeReelIdx = idx;
+    document.querySelectorAll('.reel-ch-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+    document.getElementById('reel-path').textContent = s.video;
+    document.getElementById('reel-scene-label').textContent = s.label;
+    document.getElementById('reel-scene-title').textContent = s.title;
+    document.getElementById('reel-scene-desc').textContent = s.desc;
+
+    if (reelVideoEl) {
+      reelVideoEl.poster = assetUrl(s.poster);
+      reelVideoEl.src = assetUrl(s.video);
+      reelVideoEl.load();
+      syncReelPlayback();
+    }
+  }
+
+  function updateControlUI() {
+    document.body.classList.toggle('reduced-motion', reducedMotion);
+    if (toggleWebglBtn) {
+      toggleWebglBtn.setAttribute('aria-pressed', String(webglEnabled));
+      toggleWebglBtn.textContent = webglEnabled ? 'WebGL: ON' : 'WebGL: OFF';
+    }
+    if (toggleMotionBtn) {
+      toggleMotionBtn.setAttribute('aria-pressed', String(reducedMotion));
+      toggleMotionBtn.textContent = reducedMotion ? 'Motion: REDUCED' : 'Motion: FULL';
+    }
+    if (mobileMotionBtn) {
+      mobileMotionBtn.textContent = reducedMotion ? 'Movimiento: Reducido' : 'Movimiento: Completo';
+    }
+    if (webglCanvas) {
+      webglCanvas.style.opacity = webglEnabled ? '0.55' : '0';
+    }
+    syncReelPlayback();
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove('show'), 2600);
+  }
+
+  /* =========================================================
+     SURGICAL WEBGL SHADER (THREE.JS — LIGHTWEIGHT & TOGGLEABLE)
+  ========================================================= */
+  let renderer = null, scene = null, camera = null, mesh = null, rafId = null;
+  let pointerX = 0.5, pointerY = 0.5;
+  let fpsFrames = 0, fpsLast = performance.now(), currentFps = 60;
+
+  function initWebGL() {
+    if (!window.THREE || !webglCanvas) return false;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas: webglCanvas, alpha: true, antialias: false, powerPreference: 'low-power' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      resizeWebGL();
+
+      scene = new THREE.Scene();
+      camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+      const uniforms = {
+        u_time: { value: 0 },
+        u_res: { value: new THREE.Vector2(webglCanvas.clientWidth || 1200, webglCanvas.clientHeight || 800) },
+        u_mouse: { value: new THREE.Vector2(0.5, 0.5) }
+      };
+
+      const material = new THREE.ShaderMaterial({
+        uniforms,
+        transparent: true,
+        vertexShader: `
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            gl_Position = vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform float u_time;
+          uniform vec2 u_res;
+          uniform vec2 u_mouse;
+          varying vec2 vUv;
+
+          void main() {
+            vec2 st = vUv;
+            float wave1 = sin(st.x * 5.0 + u_time * 0.25 + u_mouse.x * 1.4) * 0.5 + 0.5;
+            float wave2 = cos(st.y * 4.0 - u_time * 0.18 + u_mouse.y * 1.2) * 0.5 + 0.5;
+            float contour = smoothstep(0.46, 0.50, fract((wave1 * 0.6 + wave2 * 0.4) * 4.5))
+                          - smoothstep(0.50, 0.54, fract((wave1 * 0.6 + wave2 * 0.4) * 4.5));
+            vec3 baseColor = vec3(0.78, 0.61, 0.24);
+            float vignette = smoothstep(1.15, 0.15, distance(st, vec2(0.68, 0.42)));
+            float alpha = contour * 0.26 * vignette;
+            gl_FragColor = vec4(baseColor, alpha);
+          }
+        `
+      });
+
+      mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
+      scene.add(mesh);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function resizeWebGL() {
+    if (!renderer || !webglCanvas) return;
+    const w = webglCanvas.parentElement ? webglCanvas.parentElement.clientWidth : window.innerWidth;
+    const h = webglCanvas.parentElement ? webglCanvas.parentElement.clientHeight : window.innerHeight;
+    renderer.setSize(w, h, false);
+    if (mesh && mesh.material.uniforms) {
+      mesh.material.uniforms.u_res.value.set(w, h);
+    }
+  }
+
+  function animateWebGL(now) {
+    if (!webglEnabled || reducedMotion || !renderer) {
+      rafId = null;
+      return;
+    }
+    rafId = requestAnimationFrame(animateWebGL);
+    mesh.material.uniforms.u_time.value = now * 0.001;
+    mesh.material.uniforms.u_mouse.value.x += (pointerX - mesh.material.uniforms.u_mouse.value.x) * 0.05;
+    mesh.material.uniforms.u_mouse.value.y += (pointerY - mesh.material.uniforms.u_mouse.value.y) * 0.05;
+    renderer.render(scene, camera);
+
+    fpsFrames++;
+    if (now - fpsLast >= 1000) {
+      currentFps = Math.round((fpsFrames * 1000) / (now - fpsLast));
+      fpsFrames = 0;
+      fpsLast = now;
+      updateTelemetry();
+    }
+  }
+
+  function startOrStopWebGL() {
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    if (webglEnabled && !reducedMotion) {
+      if (!renderer) {
+        const ok = initWebGL();
+        if (!ok) {
+          webglEnabled = false;
+          updateControlUI();
+          updateTelemetry();
+          return;
+        }
+      }
+      fpsLast = performance.now();
+      fpsFrames = 0;
+      rafId = requestAnimationFrame(animateWebGL);
+    }
+    updateTelemetry();
+  }
+
+  function updateTelemetry() {
+    if (!telemetryEl) return;
+    const mode = isSmallScreen() ? 'MÓVIL (FALLBACK LIVIANO)' : 'ESCRITORIO';
+    const glStatus = webglEnabled && !reducedMotion ? `WEBGL ACTIVO (~${currentFps} FPS)` : 'WEBGL INACTIVO (0% GPU)';
+    const motStatus = reducedMotion ? 'MOVIMIENTO REDUCIDO' : 'GSAP EDITORIAL';
+    const pathMode = IS_REPO_HOST ? 'RUTAS RELATIVAS' : 'PREVIEW RAMA portfolio-v2-gemini';
+    telemetryEl.textContent = `TELEMETRÍA: ${mode} · ${glStatus} · ${motStatus} · ${pathMode}`;
+  }
+
+  window.addEventListener('pointermove', (e) => {
+    pointerX = e.clientX / Math.max(window.innerWidth, 1);
+    pointerY = 1 - (e.clientY / Math.max(window.innerHeight, 1));
+  }, { passive: true });
+
+  window.addEventListener('resize', () => {
+    resizeWebGL();
+    updateTelemetry();
+  });
+
+  /* =========================================================
+     INTERACTIVE HANDLERS
+  ========================================================= */
+  document.querySelectorAll('.reel-ch-btn').forEach((btn) => {
+    btn.addEventListener('click', () => renderReelScene(Number(btn.dataset.reel)));
+  });
+
+  function renderActiveProject(key) {
+    const p = PROJECTS[key];
+    if (!p) return;
+    activeProjectKey = key;
+    document.documentElement.style.setProperty('--accent-project', p.accent);
+    document.documentElement.style.setProperty('--accent-project-soft', p.accentSoft);
+
+    document.querySelectorAll('.project-item').forEach((btn) => {
+      const isAct = btn.dataset.project === key;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-selected', String(isAct));
+    });
+
+    const imgEl = document.getElementById('pv-img');
+    imgEl.src = assetUrl(p.cover);
+    imgEl.alt = `${p.name} — vista previa real`;
+
+    document.getElementById('pv-code').textContent = p.code;
+    document.getElementById('pv-asset-path').textContent = p.cover;
+    document.getElementById('pv-personality').textContent = p.personality;
+    document.getElementById('pv-caption').textContent = p.caption;
+    document.getElementById('pv-challenge').textContent = p.challenge;
+    document.getElementById('pv-decisions').textContent = p.decisions;
+    document.getElementById('pv-tags').textContent = p.tags;
+
+    const linkEl = document.getElementById('pv-page-link');
+    linkEl.href = pageUrl(p.page);
+    linkEl.textContent = `Abrir ${p.page} →`;
+
+    if (window.gsap && !reducedMotion) {
+      gsap.fromTo('#project-preview', { opacity: 0.45, y: 8 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' });
+    }
+  }
+
+  document.querySelectorAll('.project-item').forEach((btn) => {
+    btn.addEventListener('click', () => renderActiveProject(btn.dataset.project));
+  });
+
+  function renderArchive(filter) {
+    const tbody = document.getElementById('archive-tbody');
+    const rows = filter === 'all' ? ARCHIVE_ITEMS : ARCHIVE_ITEMS.filter(i => i.cat === filter);
+    tbody.innerHTML = rows.map(item => `
+      <tr>
+        <td>
+          <div class="archive-brand-cell">
+            <img class="archive-thumb" src="${assetUrl(item.thumb)}" alt="${item.brand}" loading="lazy">
+            <span>${item.brand}</span>
+          </div>
+        </td>
+        <td>${item.area}</td>
+        <td>${item.focus}</td>
+        <td>
+          <a class="archive-link" href="${pageUrl(item.page)}" target="_blank" rel="noopener noreferrer">${item.page} &rarr;</a>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  document.querySelectorAll('.filter-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderArchive(btn.dataset.filter);
+    });
+  });
+
+  function renderAiTab(key) {
+    const d = AI_TABS[key];
+    if (!d) return;
+    document.querySelectorAll('.ai-tab-btn').forEach((b) => {
+      const act = b.dataset.ai === key;
+      b.classList.toggle('active', act);
+      b.setAttribute('aria-selected', String(act));
+    });
+    document.getElementById('ai-title').textContent = d.title;
+    document.getElementById('ai-desc').textContent = d.desc;
+    document.getElementById('ai-human').textContent = d.human;
+    document.getElementById('ai-assist').textContent = d.assist;
+    document.getElementById('ai-img').src = assetUrl(d.img);
+    document.getElementById('ai-img').alt = d.title;
+    document.getElementById('ai-badge').textContent = d.badge;
+    document.getElementById('ai-note').textContent = d.note;
+    document.getElementById('ai-steps').innerHTML = d.steps.map((st, i) => `
+      <div class="ai-flow-step">
+        <span class="ai-flow-idx">0${i + 1}</span>
+        <span>${st}</span>
+      </div>
+    `).join('');
+  }
+
+  document.querySelectorAll('.ai-tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => renderAiTab(btn.dataset.ai));
+  });
+
+  function openModal(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeAllModals() {
+    document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('open-case-btn').addEventListener('click', () => {
+    const p = PROJECTS[activeProjectKey];
+    if (!p) return;
+    document.getElementById('cm-kicker').textContent = p.code;
+    document.getElementById('cm-title').textContent = p.name;
+    document.getElementById('cm-meta').textContent = `${p.year} · ${p.tags}`;
+    document.getElementById('cm-gallery').innerHTML = p.gallery.map(src => `<img src="${assetUrl(src)}" alt="${p.name}">`).join('');
+    document.getElementById('cm-context').textContent = p.challenge;
+    document.getElementById('cm-decisions').textContent = p.decisions;
+    document.getElementById('cm-deliverables').innerHTML = p.deliverables.map(item => `<li>${item}</li>`).join('');
+    document.getElementById('cm-page-note').textContent = `Página conectada en repositorio: ${p.page}`;
+    document.getElementById('cm-page-link').href = pageUrl(p.page);
+    openModal('case-modal');
+  });
+
+  ['open-cv-nav', 'open-cv-hero', 'open-cv-footer', 'open-cv-mobile'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('click', () => {
+      document.getElementById('mobile-drawer').classList.remove('open');
+      openModal('cv-modal');
+    });
+  });
+
+  document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+    btn.addEventListener('click', closeAllModals);
+  });
+
+  document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeAllModals();
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeAllModals();
+  });
+
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileDrawer = document.getElementById('mobile-drawer');
+  menuToggle.addEventListener('click', () => {
+    const open = mobileDrawer.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.textContent = open ? 'Cerrar' : 'Menú';
+  });
+  document.querySelectorAll('.mobile-nav-link').forEach((lnk) => {
+    lnk.addEventListener('click', () => {
+      mobileDrawer.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = 'Menú';
+    });
+  });
+
+  function copyText(text, successMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+    } else {
+      fallbackCopy(text, successMsg);
+    }
+  }
+
+  function fallbackCopy(text, successMsg) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast(successMsg); } catch (e) { showToast('No se pudo copiar automáticamente.'); }
+    document.body.removeChild(ta);
+  }
+
+  document.getElementById('copy-email-btn').addEventListener('click', () => {
+    copyText('parisottoluis@gmail.com', 'Correo copiado: parisottoluis@gmail.com');
+  });
+
+  document.getElementById('copy-cv-summary').addEventListener('click', () => {
+    const summary = "Luis Germán Parisotto — Gerente / Director de Marketing | Estrategia Comercial B2B (DISCAR | Visa Argentina – Prisma Medios de Pago / LaPos, actualmente Payway), Dirección de Marketing y Comunicación (24 Street / Mr John's & Warhol / Concilio & Sarralde), Meta Ads, Dirección Creativa e IA Aplicada. Contacto: parisottoluis@gmail.com | +54 9 381 385 3435.";
+    copyText(summary, 'Resumen ejecutivo copiado al portapapeles.');
+  });
+
+  toggleWebglBtn.addEventListener('click', () => {
+    if (reducedMotion) {
+      showToast('Desactivá "Motion: REDUCED" para habilitar el shader WebGL.');
+      return;
+    }
+    webglEnabled = !webglEnabled;
+    updateControlUI();
+    startOrStopWebGL();
+    showToast(webglEnabled ? 'Shader WebGL activado.' : 'Shader WebGL desactivado (0% GPU).');
+  });
+
+  function handleMotionToggle() {
+    reducedMotion = !reducedMotion;
+    if (reducedMotion) webglEnabled = false;
+    updateControlUI();
+    startOrStopWebGL();
+    showToast(reducedMotion ? 'Modo movimiento reducido activado.' : 'Animaciones editoriales activadas.');
+  }
+
+  toggleMotionBtn.addEventListener('click', handleMotionToggle);
+  mobileMotionBtn.addEventListener('click', handleMotionToggle);
+
+  function initAnimations() {
+    if (!window.gsap || reducedMotion) return;
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.from('.reveal-hero', {
+      y: 24,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.09,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity'
+    });
+
+    document.querySelectorAll('.reveal-up').forEach((el) => {
+      gsap.from(el, {
+        y: 26,
+        opacity: 0,
+        duration: 0.72,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 86%',
+          once: true
+        }
+      });
+    });
+  }
+
+  // Initial render
+  renderReelScene(0);
+  renderActiveProject('24street');
+  renderArchive('all');
+  renderAiTab('ops');
+  updateControlUI();
+  startOrStopWebGL();
+  initAnimations();
+})();
+</script>
+</body>
+</html>

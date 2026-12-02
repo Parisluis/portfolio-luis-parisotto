@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luis Germán Parisotto — Dirección de Marketing, Estrategia Comercial e IA (Portfolio V2 · Gemini)</title>
+<link rel="icon" type="image/svg+xml" href="../assets/seo/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<link rel="stylesheet" href="./v2-gemini.css">
+</head>
+<body>
+
+  <!-- EXECUTIVE NAVIGATION -->
+  <header class="site-header">
+    <a href="#inicio" class="brand-mark">
+      <span class="brand-name">Luis Parisotto</span>
+      <span class="brand-tag">PORTFOLIO V2 · ASSETS REALES</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#perfil">Perfil gerencial</a>
+      <a href="#proyectos">Proyectos (17)</a>
+      <a href="#ia">IA &amp; Sistemas</a>
+      <a href="#trayectoria">Trayectoria</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button type="button" id="toggle-webgl" class="ctrl-pill" aria-pressed="true" title="Activar o desactivar shader WebGL de portada">WebGL: ON</button>
+      <button type="button" id="toggle-motion" class="ctrl-pill" aria-pressed="false" title="Alternar modo de movimiento reducido">Motion: FULL</button>
+      <button type="button" id="open-cv-nav" class="btn-cv">CV Gerencial</button>
+      <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer">Menú</button>
+    </div>
+  </header>
+
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Menú móvil">
+    <a href="#perfil" class="mobile-nav-link">Perfil gerencial</a>
+    <a href="#proyectos" class="mobile-nav-link">Proyectos (17)</a>
+    <a href="#ia" class="mobile-nav-link">IA &amp; Sistemas</a>
+    <a href="#trayectoria" class="mobile-nav-link">Trayectoria</a>
+    <a href="#contacto" class="mobile-nav-link">Contacto</a>
+    <div style="display:flex; gap:10px; margin-top:8px;">
+      <button type="button" id="mobile-toggle-motion" class="ctrl-pill" style="display:inline-block;">Movimiento reducido</button>
+      <button type="button" id="open-cv-mobile" class="btn-cv">Ver CV Gerencial</button>
+    </div>
+  </nav>
+
+  <!-- HERO: 55% EDITORIAL CINEMATOGRÁFICO + 20% WEBGL CONTROLADO -->
+  <section id="inicio" class="hero">
+    <div class="hero-fallback-grid" aria-hidden="true"></div>
+    <canvas id="webgl-canvas" aria-hidden="true"></canvas>
+
+    <div class="hero-inner">
+      <div class="hero-meta-row reveal-hero">
+        <span>SAN MIGUEL DE TUCUMÁN, ARGENTINA · REMOTO (GMT-3)</span>
+        <span>DISPONIBILIDAD ESPEJO ESPAÑA / LATAM · REUNIONES EN ESPAÑOL</span>
+      </div>
+
+      <h1 class="hero-title reveal-hero">
+        Dirección de Marketing, <em>criterio comercial</em> y ejecución creativa con IA.
+      </h1>
+
+      <div class="hero-grid">
+        <div class="hero-copy-col reveal-hero">
+          <p class="hero-lead">
+            Combino más de 13 años de gestión comercial regional B2B en medios de pago con dirección de marketing, branding, Meta Ads y desarrollo de soluciones digitales asistidas por inteligencia artificial.
+          </p>
+          <div class="hero-ctas">
+            <a href="#proyectos" class="btn-primary">Explorar 17 proyectos reales &rarr;</a>
+            <button type="button" id="open-cv-hero" class="btn-outline">Ver CV Gerencial (ATS)</button>
+          </div>
+          <div class="hero-facts">
+            <div>
+              <span class="hero-fact-label">ENFOQUE DE ROL</span>
+              <span class="hero-fact-val">Gerente / Director / Head of Marketing</span>
+            </div>
+            <div>
+              <span class="hero-fact-label">DIFERENCIAL EJECUTIVO</span>
+              <span class="hero-fact-val">Negocio B2B + Dirección Creativa + IA</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-reel-col reveal-hero">
+          <div class="reel-frame">
+            <video id="reel-video" class="reel-video" muted playsinline loop preload="metadata"></video>
+            <div class="reel-scrim" aria-hidden="true"></div>
+            <div class="reel-top">
+              <span id="reel-path">assets/24/barbie-campania.mp4</span>
+              <span class="asset-badge">VIDEO REAL · RAMA GEMINI</span>
+            </div>
+            <div class="reel-center">
+              <span id="reel-scene-label" class="reel-scene-label">REEL 01 · 24 STREET</span>
+              <h2 id="reel-scene-title" class="reel-scene-title">Campaña Barbie — Dirección de marketing y despliegue audiovisual</h2>
+              <p id="reel-scene-desc" class="reel-scene-desc">Recurso real del repositorio con poster optimizado WebP y pausa automática en modo movimiento reducido.</p>
+            </div>
+            <div class="reel-controls">
+              <div class="reel-chapters" role="tablist" aria-label="Videos reales del repositorio">
+                <button type="button" class="reel-ch-btn active" data-reel="0">01 · 24 Street</button>
+                <button type="button" class="reel-ch-btn" data-reel="1">02 · Mr John's</button>
+                <button type="button" class="reel-ch-btn" data-reel="2">03 · 24 Centro</button>
+                <button type="button" class="reel-ch-btn" data-reel="3">04 · Qué Mila</button>
+              </div>
+              <span id="reel-status" style="font-family:var(--font-mono); font-size:11px; color:#D7D9DF;">MP4 + POSTER WEBP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: 25% MONOGRAFÍA EJECUTIVA (LIENZO CLARO) -->
+  <section id="perfil" class="section-monograph">
+    <div class="container">
+      <div class="sec-header reveal-up">
+        <div class="sec-index">01 / POSICIONAMIENTO GERENCIAL</div>
+        <div class="sec-title-wrap">
+          <h2 class="sec-title">Estrategia comercial primero. Diseño y tecnología como ventaja de conducción.</h2>
+          <p class="sec-subtitle">Mi valor para una dirección o gerencia no es reemplazar a un equipo operativo, sino alinear objetivos de negocio, campañas, proveedores y herramientas de IA bajo un mismo criterio.</p>
+        </div>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillars-left reveal-up">
+          <blockquote class="exec-quote">
+            “Comprender la calle B2B y dominar la dirección creativa evita la desconexión habitual entre marketing que solo se ve bien y ventas que necesitan resultados.”
+          </blockquote>
+          <div class="edu-box">
+            <h3>Formación y bases verificadas</h3>
+            <div class="edu-item">
+              <strong>Ingeniería en Sistemas — Universidad Nacional de Tucumán (UNT)</strong>
+              Estudios universitarios cursados (sin título obtenido). Base de pensamiento analítico y arquitectura de soluciones.
+            </div>
+            <div class="edu-item">
+              <strong>Programa de Formación Profesional — Círculo Sardo</strong>
+              Capacitación en globalización, MERCOSUR, comercialización e idiomas (italiano y portugués).
+            </div>
+            <div class="edu-item">
+              <strong>Idiomas</strong>
+              Español nativo · Inglés básico (operación y reuniones en español).
+            </div>
+          </div>
+        </div>
+
+        <div class="pillars-right reveal-up">
+          <div class="pillar-row">
+            <span class="pillar-num">01</span>
+            <div>
+              <h3>Dirección y estrategia de marketing</h3>
+              <p>Planificación anual y mensual de campañas, lanzamientos, promociones, calendarios multicanal y experiencia práctica en Meta Ads orientados a tracción comercial.</p>
+            </div>
+          </div>
+          <div class="pillar-row">
+            <span class="pillar-num">02</span>
+            <div>
+              <h3>Experiencia comercial regional B2B</h3>
+              <p>Trayectoria sostenida (2008–2021) en DISCAR | Visa Argentina – Prisma Medios de Pago (LaPos, actualmente Payway) gestionando cartera de comercios y operaciones en cinco provincias del NOA.</p>
+            </div>
+          </div>
+          <div class="pillar-row">
+            <span class="pillar-num">03</span>
+            <div>
+              <h3>Liderazgo, coordinación y desarrollo empresarial</h3>
+              <p>Supervisión regional de vendedores y técnicos, capacitación de equipos comerciales, coordinación de imprentas, productoras audiovisuales y proveedores digitales.</p>
+            </div>
+          </div>
+          <div class="pillar-row">
+            <span class="pillar-num">04</span>
+            <div>
+              <h3>Dirección creativa y comunicación visual</h3>
+              <p>Construcción de identidad, branding, packaging, gráfica de espacios y producción audiovisual (Photoshop, CorelDRAW, CapCut y Canva avanzados; Illustrator y Premiere intermedios).</p>
+            </div>
+          </div>
+          <div class="pillar-row">
+            <span class="pillar-num">05</span>
+            <div>
+              <h3>Tecnología e inteligencia artificial aplicada</h3>
+              <p>Uso cotidiano avanzado de IA (ChatGPT Projects, Gemini) y prototipado de soluciones operativas web asistidas por IA para acelerar entregas y resolver cuellos de botella reales.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: PROYECTOS DESTACADOS + ARCHIVO DE 17 PÁGINAS REALES -->
+  <section id="proyectos" class="section-projects">
+    <div class="container">
+      <div class="sec-header-dark reveal-up">
+        <div class="sec-index">02 / CASOS ESTRATÉGICOS Y ARCHIVO</div>
+        <div class="sec-title-wrap">
+          <h2 class="sec-title">Casos con personalidad visual propia y acceso directo a las 17 páginas reales.</h2>
+          <p class="sec-subtitle">Cada proyecto destacado cambia el acento del escenario usando tus imágenes WebP reales de <code>assets/</code> y enlaza directo a su página HTML existente en el repositorio.</p>
+        </div>
+      </div>
+
+      <div class="projects-stage">
+        <div class="project-list" role="tablist" aria-label="Proyectos destacados">
+          <button type="button" class="project-item active" data-project="24street" role="tab" aria-selected="true">
+            <span class="project-item-num">01</span>
+            <div>
+              <span class="project-item-name">24 Street</span>
+              <span class="project-item-role">Dirección de marketing integral · Gastronomía y eventos</span>
+            </div>
+            <span class="project-item-year">2025–2026</span>
+          </button>
+
+          <button type="button" class="project-item" data-project="medrano" role="tab" aria-selected="false">
+            <span class="project-item-num">02</span>
+            <div>
+              <span class="project-item-name">Artist Medrano</span>
+              <span class="project-item-role">Solución operativa con IA y tecnología · App diagnóstica</span>
+            </div>
+            <span class="project-item-year">2025–2026</span>
+          </button>
+
+          <button type="button" class="project-item" data-project="crazyjump" role="tab" aria-selected="false">
+            <span class="project-item-num">03</span>
+            <div>
+              <span class="project-item-name">Crazy Park / Jumpark</span>
+              <span class="project-item-role">Dirección de arte, mural gran formato y sistemas visuales</span>
+            </div>
+            <span class="project-item-year">2025–2026</span>
+          </button>
+
+          <button type="button" class="project-item" data-project="quemila" role="tab" aria-selected="false">
+            <span class="project-item-num">04</span>
+            <div>
+              <span class="project-item-name">Qué Mila / Bobo!</span>
+              <span class="project-item-role">Identidad visual y despliegue de piezas comerciales</span>
+            </div>
+            <span class="project-item-year">2024–2025</span>
+          </button>
+        </div>
+
+        <div class="project-preview" id="project-preview">
+          <div class="preview-media">
+            <img id="pv-img" class="preview-img" src="" alt="Vista previa del proyecto">
+            <div class="preview-media-scrim" aria-hidden="true"></div>
+            <div class="preview-media-top">
+              <span id="pv-code">CASO 01 · PERSONALIDAD NOCTURNA / HOSPITALITY</span>
+              <span class="asset-badge" id="pv-asset-path">assets/24/espacio-01.webp</span>
+            </div>
+            <div class="preview-media-bottom">
+              <span class="preview-personality" id="pv-personality">Acento dinámico: #C89B3C · Atmósfera cálida de hospitalidad</span>
+              <p class="preview-asset-caption" id="pv-caption"></p>
+            </div>
+          </div>
+
+          <div class="preview-copy-grid">
+            <div class="preview-copy-block">
+              <h4>Desafío y objetivo</h4>
+              <p id="pv-challenge"></p>
+            </div>
+            <div class="preview-copy-block">
+              <h4>Rol y decisiones clave</h4>
+              <p id="pv-decisions"></p>
+            </div>
+          </div>
+
+          <div class="preview-footer">
+            <span class="preview-tags" id="pv-tags"></span>
+            <div class="preview-actions">
+              <button type="button" id="open-case-btn" class="btn-outline">Resumen rápido</button>
+              <a id="pv-page-link" href="#proyectos" target="_blank" rel="noopener noreferrer" class="btn-primary">Abrir página del caso &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FULL 17-PAGE ARCHIVE -->
+      <div class="archive-block reveal-up">
+        <div class="archive-top">
+          <h3>Archivo completo — 17 páginas reales del repositorio</h3>
+          <div class="filter-bar" role="group" aria-label="Filtrar archivo de proyectos">
+            <button type="button" class="filter-btn active" data-filter="all">Todos (17)</button>
+            <button type="button" class="filter-btn" data-filter="marketing">Marketing &amp; Dirección</button>
+            <button type="button" class="filter-btn" data-filter="branding">Identidad &amp; Gráfica</button>
+            <button type="button" class="filter-btn" data-filter="tech">Tecnología &amp; Digital</button>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table class="archive-table">
+            <thead>
+              <tr>
+                <th>Marca / Proyecto</th>
+                <th>Rubro</th>
+                <th>Foco principal</th>
+                <th>Página HTML</th>
+              </tr>
+            </thead>
+            <tbody id="archive-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: INNOVACIÓN E IA APLICADA A NEGOCIO -->
+  <section id="ia" class="section-ai">
+    <div class="container">
+      <div class="sec-header-dark reveal-up">
+        <div class="sec-index">03 / INNOVACIÓN E INTELIGENCIA ARTIFICIAL</div>
+        <div class="sec-title-wrap">
+          <h2 class="sec-title">IA con criterio directivo: soluciones reales, sin humo técnico.</h2>
+          <p class="sec-subtitle">Diferencio con transparencia lo que decido y dirijo con criterio propio de los procesos acelerados con herramientas de inteligencia artificial.</p>
+        </div>
+      </div>
+
+      <div class="ai-tabs" role="tablist" aria-label="Capacidades de IA aplicada">
+        <button type="button" class="ai-tab-btn active" data-ai="ops" role="tab" aria-selected="true">01 · Soluciones operativas (Artist Medrano)</button>
+        <button type="button" class="ai-tab-btn" data-ai="visual" role="tab" aria-selected="false">02 · Producción visual asistida</button>
+        <button type="button" class="ai-tab-btn" data-ai="strategy" role="tab" aria-selected="false">03 · Auditoría y sistemas de trabajo</button>
+      </div>
+
+      <div class="ai-panel" id="ai-panel">
+        <div class="ai-panel-left">
+          <h3 id="ai-title"></h3>
+          <p id="ai-desc"></p>
+          <div class="ai-split-rule">
+            <div>
+              <h4>Dirección humana</h4>
+              <p id="ai-human"></p>
+            </div>
+            <div>
+              <h4>Aceleración con IA</h4>
+              <p id="ai-assist"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="ai-panel-right">
+          <div>
+            <div class="ai-visual-wrap">
+              <img id="ai-img" class="ai-visual-img" src="" alt="Referencia visual del flujo con IA">
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:10px; flex-wrap:wrap;">
+              <span class="asset-badge" id="ai-badge"></span>
+              <span style="font-size:12px; color:var(--ink-light-muted);" id="ai-note"></span>
+            </div>
+          </div>
+          <div id="ai-steps"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: TRAYECTORIA REAL + CONTACTO EJECUTIVO -->
+  <section id="trayectoria" class="section-contact">
+    <div class="container">
+      <div class="sec-header-dark reveal-up">
+        <div class="sec-index">04 / EVOLUCIÓN PROFESIONAL VERIFICADA</div>
+        <div class="sec-title-wrap">
+          <h2 class="sec-title">Cronología fiel: de la supervisión comercial regional a la dirección de marketing.</h2>
+          <p class="sec-subtitle">Cada etapa refleja el alcance real desempeñado, respetando la evolución de responsabilidades entre 2008 y 2026.</p>
+        </div>
+      </div>
+
+      <div class="timeline-list reveal-up">
+        <div class="timeline-row">
+          <div class="timeline-period">2025 – 2026</div>
+          <div class="timeline-body">
+            <h3>Dirección de Marketing y Comunicación de Marcas</h3>
+            <span class="timeline-org">24 Street (2025) · Dirección de Marketing en 24 Street y Mr John's &amp; Warhol (2026)</span>
+            <p>Conducción integral de campañas, promociones, eventos, contenidos, Meta Ads, packaging y coordinación de producción gráfica y audiovisual dentro de la evolución de proyectos del período 2021–octubre 2026.</p>
+          </div>
+        </div>
+
+        <div class="timeline-row">
+          <div class="timeline-period">2021 – OCT 2026</div>
+          <div class="timeline-body">
+            <h3>Diseño Digital, Comunicación Estratégica y Proyectos</h3>
+            <span class="timeline-org">Concilio &amp; Sarralde (incluyendo comunicación tecnológica/institucional para DIRAC) y marcas atendidas</span>
+            <p>Evolución progresiva desde comunicación institucional y diseño comercial hasta coordinación de campañas, identidad de marca, cartas digitales, producción audiovisual y soluciones digitales asistidas por IA.</p>
+          </div>
+        </div>
+
+        <div class="timeline-row">
+          <div class="timeline-period">2008 – 2021</div>
+          <div class="timeline-body">
+            <h3>Gestión Comercial B2B y Supervisión Regional</h3>
+            <span class="timeline-org">DISCAR | Visa Argentina – Prisma Medios de Pago (LaPos, actualmente Payway) · NOA</span>
+            <p>Desarrollo de cartera B2B, adhesión de comercios, asesoramiento en soluciones POS, seguimiento de objetivos y coordinación de vendedores y técnicos en Tucumán, Salta, Jujuy, Catamarca y La Rioja. <em>(Payway se cita solo como referencia actual del negocio de adquirencia).</em></p>
+          </div>
+        </div>
+      </div>
+
+      <div id="contacto" class="contact-cta-band reveal-up">
+        <div class="contact-left">
+          <h2>Conversemos sobre el crecimiento de tu marca.</h2>
+          <p style="color:var(--ink-light-muted); max-width:54ch; margin-bottom:28px;">
+            Disponible para posiciones de Gerencia, Dirección o Head of Marketing en modalidad 100 % remota (LATAM, España en horario temprano y mercado hispano de EE. UU.).
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <button type="button" id="copy-email-btn" class="btn-primary">Copiar correo electrónico</button>
+            <button type="button" id="open-cv-footer" class="btn-outline">Abrir CV Gerencial (ATS)</button>
+          </div>
+        </div>
+
+        <div class="contact-right">
+          <div class="contact-row">
+            <span>CORREO</span>
+            <a href="mailto:parisottoluis@gmail.com">parisottoluis@gmail.com</a>
+          </div>
+          <div class="contact-row">
+            <span>TELÉFONO / WHATSAPP</span>
+            <a href="tel:+5493813853435">+54 9 381 385 3435</a>
+          </div>
+          <div class="contact-row">
+            <span>LINKEDIN</span>
+            <span style="color:var(--accent);">[PLACEHOLDER · URL LINKEDIN VERIFICADA]</span>
+          </div>
+          <div class="contact-row">
+            <span>UBICACIÓN Y HORARIO</span>
+            <strong>Tucumán, Argentina (GMT-3 · 04:00–05:00 AM disponible)</strong>
+          </div>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <span>LUIS GERMÁN PARISOTTO · PORTFOLIO V2 (CONECTADO A ASSETS REALES DE portfolio-v2-gemini)</span>
+        <span id="perf-telemetry">TELEMETRÍA: VERIFICANDO DISPOSITIVO...</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- MODAL: CASE STUDY MONOGRAPH -->
+  <div id="case-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cm-title">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <span style="font-family:var(--font-mono); font-size:12px; color:var(--ink-dark-muted);" id="cm-kicker">MONOGRAFÍA DE CASO</span>
+        <button type="button" class="modal-close" data-close-modal="case-modal">Cerrar [ESC]</button>
+      </div>
+      <h2 id="cm-title">Título del caso</h2>
+      <div class="modal-meta" id="cm-meta"></div>
+      <div class="modal-gallery" id="cm-gallery"></div>
+
+      <div class="modal-section">
+        <h3>1. Contexto y problema comercial</h3>
+        <p id="cm-context"></p>
+      </div>
+      <div class="modal-section">
+        <h3>2. Rol personal y decisiones tomadas</h3>
+        <p id="cm-decisions"></p>
+      </div>
+      <div class="modal-section">
+        <h3>3. Proceso, entregables y método</h3>
+        <ul id="cm-deliverables"></ul>
+      </div>
+      <div class="modal-section" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+        <p style="margin:0; font-family:var(--font-mono); font-size:12px;" id="cm-page-note"></p>
+        <a id="cm-page-link" href="#proyectos" target="_blank" rel="noopener noreferrer" class="btn-primary" style="background:var(--ink-dark); color:var(--bg-paper);">Ir a la página HTML completa &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EXECUTIVE CV PREVIEW (ATS STRUCTURE) -->
+  <div id="cv-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cv-title">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <span style="font-family:var(--font-mono); font-size:12px; color:var(--ink-dark-muted);">VISTA PREVIA · ESTRUCTURA CV GERENCIAL ATS (HASTA 2 PÁGINAS)</span>
+        <button type="button" class="modal-close" data-close-modal="cv-modal">Cerrar [ESC]</button>
+      </div>
+      <h2 id="cv-title">Luis Germán Parisotto</h2>
+      <div class="modal-meta">Gerente de Marketing | Director de Marketing y Estrategia Comercial B2B | Branding, Meta Ads e IA Aplicada · San Miguel de Tucumán, Argentina (Remoto · GMT-3)</div>
+
+      <div class="modal-section">
+        <h3>Orden de protagonismo consensuado</h3>
+        <ul>
+          <li><strong>1. Dirección y estrategia de marketing:</strong> Planificación de campañas, promociones, posicionamiento de marca y experiencia práctica en Meta Ads.</li>
+          <li><strong>2. Experiencia comercial regional B2B:</strong> DISCAR | Visa Argentina – Prisma Medios de Pago (LaPos, actualmente Payway), 2008–2021, en 5 provincias del NOA.</li>
+          <li><strong>3. Liderazgo, coordinación y desarrollo empresarial:</strong> Supervisión de vendedores y técnicos, capacitación, negociación y conducción de proveedores.</li>
+          <li><strong>4. Dirección creativa y comunicación:</strong> Identidad visual, packaging, piezas publicitarias y dirección audiovisual.</li>
+          <li><strong>5. Tecnología e inteligencia artificial:</strong> Uso cotidiano avanzado de IA y soluciones operativas digitales (caso Artist Medrano).</li>
+        </ul>
+      </div>
+
+      <div class="modal-section">
+        <h3>Formación confirmada</h3>
+        <ul>
+          <li><strong>Universidad Nacional de Tucumán (UNT):</strong> Ingeniería en Sistemas (estudios universitarios cursados, sin título obtenido).</li>
+          <li><strong>Círculo Sardo:</strong> Programa de formación profesional en globalización, MERCOSUR, comercialización, italiano y portugués.</li>
+        </ul>
+      </div>
+
+      <div class="modal-section" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+        <p style="margin:0;"><strong>[PLACEHOLDER · PDF CV GERENCIAL]:</strong> Enlazar al archivo PDF ATS definitivo cuando se cierre la versión final.</p>
+        <button type="button" id="copy-cv-summary" class="btn-primary" style="background:var(--ink-dark); color:var(--bg-paper);">Copiar resumen ejecutivo</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="./v2-gemini.js"></script>
+</body>
+</html>
