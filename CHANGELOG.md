@@ -13,3 +13,9 @@
 - Portada nueva con selección de cuatro escenas, entrada tipográfica, transición por máscara, profundidad de scroll ligera y controles de teclado.
 - Se agregó preview-chatgpt.html autocontenido en CSS/JS, con recursos públicos originales fijados al commit base. Los casos enlazan al sitio vigente; no se rediseñaron sus páginas aún.
 - No se cambió index.html, Pages ni ramas ajenas. Visualización externa y métricas de rendimiento pendientes de prueba real.
+
+## V3 — Visual First (respuesta a devolución del propietario)
+- Portada audiovisual a pantalla completa con cuatro videos reales, fotogramas alternativos, pausa y navegación manual; sin audio automático.
+- Archivo de 17 proyectos visual, con navegación interna por proyecto, ampliación de imágenes y videos con controles. 112 recursos multimedia referenciados, rutas comprobadas en el árbol Git. Las fichas previas se conservan.
+- Material insuficiente: Artist Medrano, Terzo, TGT, Concilio & Sarralde, Adán Reymundo, Cocineros Tucumanos, CPA. No inventar piezas ni inflar galerías; solicitar originales.
+- Prototipo independiente: visual-first.html y preview-visual-first.html. No se ha comprobado visualmente ni medido rendimiento en navegador. No se modificó la publicación.
