@@ -1,0 +1,5 @@
+# Sistema de diseño — hipótesis V2 (no aprobado)
+Dirección: editorial cinematográfica, lectura ejecutiva y experimentación inmersiva selectiva. La propuesta de cada agente debe ser independiente. Paletas y fuentes se compararán sobre prototipos, no se consideran definitivas.
+Priorizar tipografía protagonista, retícula asimétrica, amplios márgenes, jerarquía, fotografía real, marcas con su color propio. Evitar estética de plantilla, neón decorativo, tarjetas idénticas y efectos sin propósito. Contraste, foco visible, diseño responsive y prefers-reduced-motion obligatorios.
+Movimiento: revelados, parallax o transiciones selectivas; no secuestrar scroll ni ocultar contenido esencial. GSAP/WebGL opcionales, con evaluación de carga y alternativa móvil. Vídeo con poster, controles y sin audio automático; no precargar todos los vídeos.
+Objetivos de pruebas, no resultados: LCP <= 2,5 s, INP <= 200 ms, CLS <= 0,1 cuando medibles; comprobar teléfono y escritorio, rutas, teclado y contraste. No prometer puntuaciones Lighthouse sin ejecutarlo.
