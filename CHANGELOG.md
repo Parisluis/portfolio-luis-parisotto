@@ -24,3 +24,7 @@
 - Nueva entrada de marca LGP con máscaras y cortinas, video fullscreen, sistema monocromático Manrope con fallback local, cinco proyectos destacados en secuencias editoriales, archivo de 17 casos y galerías V3 conservadas.
 - Código propio; no se importan imágenes ni código de Arqui9. Aún no se incorporó material IA/stock. Pendiente validar calidad visual, interacciones, carga de fuente y video en navegador.
 - Nuevos archivos independientes cinema-v4.html y preview-cinema-v4.html. V1–V3, otras ramas y publicación intactas.
+
+## Opening study 01 — Arqui9 reference
+- Isolated first viewport only. Custom thin-line Parisotto SVG, expanding media aperture, wordmark relocation/scale, tiny mono interface, 3 original project videos, crossfade, pointer depth, pause/replay and reduced-motion support.
+- Reference based on published hero captures and design case study; exact live animation sequence not verified. No stock or AI media imported. No changes to home, project galleries, other branches or deployment.
